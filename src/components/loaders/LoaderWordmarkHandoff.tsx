@@ -12,7 +12,7 @@ type LoaderWordmarkHandoffProps = {
 
 const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
 
-const LoaderWordmarkHandoff = ({ brand = "Ostra", mark, introDelay = 1.7, onComplete }: LoaderWordmarkHandoffProps) => {
+const LoaderWordmarkHandoff = ({ brand = "REV PRODUCTIONS × PORSCHE", mark, introDelay = 1.7, onComplete }: LoaderWordmarkHandoffProps) => {
   const reduce = useReducedMotion();
   const [phase, setPhase] = useState<"in" | "out" | "done">("in");
   const finish = useRef(onComplete);

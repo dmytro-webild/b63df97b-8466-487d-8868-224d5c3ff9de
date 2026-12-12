@@ -51,8 +51,8 @@ const DEFAULT_FIELDS: Field[] = [
 ];
 
 const DEFAULT_SERVICES = [
-  "Option 2: Capture + Editing ($4,900)",
-  "Option 1: Video Capture Only ($2,700)",
+  "Option 2: Capture + Editing ($6,000)",
+  "Option 1: Video Capture Only ($3,000)",
   "Schedule Alignment Call",
   "Custom Scope Request"
 ];

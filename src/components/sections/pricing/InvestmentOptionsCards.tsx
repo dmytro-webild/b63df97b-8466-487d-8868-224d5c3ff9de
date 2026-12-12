@@ -32,28 +32,27 @@ export default function InvestmentOptionsCards() {
                   <h3 className="mt-1 text-2xl font-extrabold uppercase tracking-tight font-sans">Video capture only</h3>
                 </div>
                 <div className="text-right">
-                  <span className="text-3xl lg:text-4xl font-extrabold tracking-tight font-sans text-foreground">$2,700</span>
+                  <span className="text-3xl lg:text-4xl font-extrabold tracking-tight font-sans text-foreground">$3,000</span>
                   <p className="text-[10px] font-mono text-muted-foreground uppercase mt-0.5">proposed project fee · USD</p>
                 </div>
               </div>
 
               <div className="mt-8 border-t border-border/60 pt-4">
-                <div className="flex justify-between font-mono text-[11px] text-muted-foreground uppercase pb-2 tracking-wider">
-                  <span>Included Work</span>
-                  <span>Fee</span>
-                </div>
-                <ul className="divide-y divide-border/30 text-sm">
-                  <li className="py-3 flex justify-between items-center">
-                    <span className="text-foreground/90">Route planning, safety and flight coordination</span>
-                    <span className="font-mono text-xs font-semibold text-foreground">$400</span>
+                <p className="font-mono text-[11px] text-muted-foreground uppercase pb-2 tracking-wider">
+                  Included Deliverables
+                </p>
+                <ul className="space-y-3 text-sm text-foreground/90">
+                  <li className="flex items-start gap-3">
+                    <span className="text-accent font-serif">✦</span>
+                    <span>Complete on-site FPV aerial & micro drone camera filming of guest route (up to 6 hours).</span>
                   </li>
-                  <li className="py-3 flex justify-between items-center">
-                    <span className="text-foreground/90">On-site capture crew and camera / drone equipment, up to 6 hours</span>
-                    <span className="font-mono text-xs font-semibold text-foreground">$1,950</span>
+                  <li className="flex items-start gap-3">
+                    <span className="text-accent font-serif">✦</span>
+                    <span>Full pre-production flight planning, safety protocols, and FAA compliance.</span>
                   </li>
-                  <li className="py-3 flex justify-between items-center">
-                    <span className="text-foreground/90">Footage ingest, organization and native-resolution handoff</span>
-                    <span className="font-mono text-xs font-semibold text-foreground">$350</span>
+                  <li className="flex items-start gap-3">
+                    <span className="text-accent font-serif">✦</span>
+                    <span>Native-resolution 10-bit RAW footage handoff within 2–3 business days.</span>
                   </li>
                 </ul>
               </div>
@@ -62,10 +61,10 @@ export default function InvestmentOptionsCards() {
             <div className="mt-8 border-t border-border pt-4">
               <div className="flex justify-between items-center font-mono text-sm font-semibold text-foreground">
                 <span>Total · original footage only</span>
-                <span className="text-accent">$2,700</span>
+                <span className="text-foreground">$3,000</span>
               </div>
               <p className="mt-3 text-xs leading-relaxed text-muted-foreground border-t border-border/30 pt-3">
-                No editing or post-production. All usable original footage delivered without graphics, music or baked-in effects.
+                Unedited RAW footage delivered directly to your internal creative team without graphics, music, or baked-in color grades.
               </p>
             </div>
           </ColorBlockReveal>
@@ -85,32 +84,27 @@ export default function InvestmentOptionsCards() {
                   <h3 className="mt-1 text-2xl font-extrabold uppercase tracking-tight font-sans">Video capture + editing</h3>
                 </div>
                 <div className="text-right">
-                  <span className="text-3xl lg:text-4xl font-extrabold tracking-tight font-sans text-accent">$4,900</span>
+                  <span className="text-3xl lg:text-4xl font-extrabold tracking-tight font-sans text-accent">$6,000</span>
                   <p className="text-[10px] font-mono text-muted-foreground uppercase mt-0.5">proposed project fee · USD</p>
                 </div>
               </div>
 
               <div className="mt-8 border-t border-border/60 pt-4">
-                <div className="flex justify-between font-mono text-[11px] text-muted-foreground uppercase pb-2 tracking-wider">
-                  <span>Included Work</span>
-                  <span>Fee</span>
-                </div>
-                <ul className="divide-y divide-border/30 text-sm">
-                  <li className="py-3 flex justify-between items-center">
-                    <span className="text-foreground/90 font-medium">Complete capture-only package above</span>
-                    <span className="font-mono text-xs font-semibold text-foreground">$2,700</span>
+                <p className="font-mono text-[11px] text-accent uppercase pb-2 tracking-wider">
+                  Included Deliverables
+                </p>
+                <ul className="space-y-3 text-sm text-foreground/90">
+                  <li className="flex items-start gap-3">
+                    <span className="text-accent font-serif">✦</span>
+                    <span>Complete capture-only package with full on-site FPV production.</span>
                   </li>
-                  <li className="py-3 flex justify-between items-center">
-                    <span className="text-foreground/90">Editing, stabilization, color correction and concealed transitions</span>
-                    <span className="font-mono text-xs font-semibold text-foreground">$1,500</span>
+                  <li className="flex items-start gap-3">
+                    <span className="text-accent font-serif">✦</span>
+                    <span>Cinema-grade post-production: DaVinci color grading, stabilization, and seamless invisible transitions.</span>
                   </li>
-                  <li className="py-3 flex justify-between items-center">
-                    <span className="text-foreground/90">Licensed instrumental music and subtle wayfinding labels</span>
-                    <span className="font-mono text-xs font-semibold text-foreground">$400</span>
-                  </li>
-                  <li className="py-3 flex justify-between items-center">
-                    <span className="text-foreground/90">Two consolidated revision rounds and high-resolution master</span>
-                    <span className="font-mono text-xs font-semibold text-foreground">$300</span>
+                  <li className="flex items-start gap-3">
+                    <span className="text-accent font-serif">✦</span>
+                    <span>Licensed commercial score, subtle typographic wayfinding labels, and two consolidated revision rounds.</span>
                   </li>
                 </ul>
               </div>
@@ -118,11 +112,11 @@ export default function InvestmentOptionsCards() {
 
             <div className="mt-8 border-t border-border pt-4">
               <div className="flex justify-between items-center font-mono text-sm font-semibold text-foreground">
-                <span>Total · finished film</span>
-                <span className="text-accent text-lg">$4,900</span>
+                <span>Total · finished master film</span>
+                <span className="text-accent text-lg">$6,000</span>
               </div>
               <p className="mt-3 text-xs leading-relaxed text-muted-foreground border-t border-border/30 pt-3">
-                Additional formats, alternate cuts, extra shoot time and third-party permit or venue fees are not included; any added cost will be approved first.
+                Turnkey cinematic welcome video ready for immediate digital and showroom display. Delivery within 7–10 business days.
               </p>
             </div>
           </ColorBlockReveal>

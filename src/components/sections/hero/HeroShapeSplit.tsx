@@ -6,6 +6,7 @@ import { twMerge } from "tailwind-merge";
 import JetexTitle from "@/components/kit/JetexTitle";
 import ColorBlockReveal from "@/components/animation/ColorBlockReveal";
 import CharacterStaggerButton from "@/components/library/osmo/buttons/CharacterStaggerButton";
+import PorscheLogo from "@/components/ui/PorscheLogo";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -49,9 +50,12 @@ const HeroShapeSplit = ({
         <div className="flex flex-col items-start max-w-[54rem]">
           {tag && (
             <ColorBlockReveal flow direction="right" colorClassName="bg-current" delay={introDelay + 0.1} inViewMargin="0px" className="mb-[clamp(1rem,2vw,1.5rem)] w-fit max-w-full">
-              <p className="text-[length:var(--text-label)] font-medium uppercase leading-[1.2] tracking-[var(--label-tracking)] text-muted-foreground">
-                {tag}
-              </p>
+              <div className="flex items-center gap-2.5">
+                <PorscheLogo variant="crest" size="sm" />
+                <p className="text-[length:var(--text-label)] font-medium uppercase leading-[1.2] tracking-[var(--label-tracking)] text-muted-foreground">
+                  {tag}
+                </p>
+              </div>
             </ColorBlockReveal>
           )}
 

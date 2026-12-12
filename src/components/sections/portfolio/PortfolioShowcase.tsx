@@ -45,7 +45,7 @@ export default function PortfolioShowcase() {
               contentClassName="relative aspect-video w-full overflow-hidden rounded-[var(--radius-image)] border border-border bg-card shadow-2xl h-full min-h-[18rem]"
             >
               <Media
-                src="https://videos.pexels.com/video-files/17603981/17603981-hd_1280_720_24fps.mp4"
+                src="https://www.dropbox.com/scl/fi/5h8hwg0dyc66ginycuqti/282-Neptune-Av-_-FPV-Cinematic-Video-2nd-video-v5_2_prob4.mp4?rlkey=sl9jzx95hd5tr9psfoq5kmk54&st=cvm7u7nn&raw=1"
                 alt="REV Productions FPV Drone Flythrough & Luxury Property Video"
                 className="size-full object-cover"
               />
