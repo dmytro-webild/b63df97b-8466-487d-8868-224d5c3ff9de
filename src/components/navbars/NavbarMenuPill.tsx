@@ -31,7 +31,7 @@ const DEFAULT_ITEMS: NavItem[] = [
   { name: "Guest Route", href: "#route" },
   { name: "Production Plan", href: "#plan" },
   { name: "Portfolio", href: "#portfolio" },
-  { name: "Confirm Call", href: "#contact" },
+  { name: "Pricing", href: "#pricing" },
 ];
 
 const lightness = (color: string) => {

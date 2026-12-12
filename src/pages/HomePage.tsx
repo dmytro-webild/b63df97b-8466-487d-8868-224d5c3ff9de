@@ -3,8 +3,8 @@ import AboutStatementBand from "@/components/sections/about/AboutStatementBand";
 import GuestRouteSection from "@/components/sections/route/GuestRouteSection";
 import ProductionPlanGrid from "@/components/sections/plan/ProductionPlanGrid";
 import PortfolioShowcase from "@/components/sections/portfolio/PortfolioShowcase";
+import InvestmentOptionsCards from "@/components/sections/pricing/InvestmentOptionsCards";
 import FaqHairlineIndex from "@/components/sections/faq/FaqHairlineIndex";
-import ContactUnderlineForm from "@/components/sections/contact/ContactUnderlineForm";
 import ModelStage from "@/components/kit/ModelStage";
 import LoaderWordmarkHandoff from "@/components/loaders/LoaderWordmarkHandoff";
 
@@ -91,6 +91,10 @@ export default function HomePage() {
         <PortfolioShowcase />
       </div>
 
+      <div id="pricing" data-webild-section="InvestmentOptionsCards" data-webild-section-id="InvestmentOptionsCards-1" data-section="pricing" className="relative z-[45]">
+        <InvestmentOptionsCards />
+      </div>
+
       <div id="faq" data-webild-section="FaqHairlineIndex" data-webild-section-id="FaqHairlineIndex-1" data-section="faq" className="relative z-[45]">
         <FaqHairlineIndex
           tag="06 / LOGISTICS FAQ"
@@ -117,53 +121,6 @@ export default function HomePage() {
               description: "Option 2 includes two consolidated rounds of client feedback to refine pacing, color correction, stabilization, and instrumental music placement before final master delivery."
             }
           ]}
-        />
-      </div>
-
-      <div id="contact" data-webild-section="ContactUnderlineForm" data-webild-section-id="ContactUnderlineForm-1" data-section="contact" className="relative z-[45]">
-        <ContactUnderlineForm
-          title="Confirm Guest Route & Target Window"
-          fields={[
-            {
-              name: "name",
-              label: "Dealership Representative",
-              placeholder: "Your name and role",
-              required: true
-            },
-            {
-              name: "email",
-              label: "Email Address",
-              type: "email",
-              placeholder: "",
-              required: true
-            },
-            {
-              name: "target_window",
-              label: "Preferred Filming Window",
-              placeholder: "e.g. Late Dec 2026 / Early Jan 2027"
-            },
-            {
-              name: "notes",
-              label: "Production & Facility Notes",
-              type: "textarea",
-              placeholder: "Confirm guest route preference or specific facility access notes...",
-              required: true
-            }
-          ]}
-          servicesLabel="Select Proposal Version / Scope"
-          services={[
-            "Option 2: Capture + Editing ($7,500)",
-            "Option 1: Video Capture Only ($5,000)",
-            "Deliverables-Only Scope (No Price Points Displayed)",
-            "Schedule Alignment Call",
-            "Custom Scope Request"
-          ]}
-          button={{
-            text: "Schedule Call & Confirm Window"
-          }}
-          successText="Proposal response received. We will align on dates shortly."
-          sendingText="Submitting proposal response..."
-          errorText="Failed to send. Please try again."
         />
       </div>
     </>

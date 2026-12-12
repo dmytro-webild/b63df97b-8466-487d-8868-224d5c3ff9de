@@ -20,6 +20,7 @@ type FooterWordmarkLandingProps = {
 const DEFAULT_LINKS: Link[] = [
   { text: "Guest Route (01–08)", href: "#route" },
   { text: "Production Plan", href: "#plan" },
+  { text: "Pricing & Scope", href: "#pricing" },
   { text: "REV Portfolio", href: "https://www.revvideoproductions.com/" },
 ];
 
