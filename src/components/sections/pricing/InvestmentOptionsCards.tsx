@@ -41,7 +41,7 @@ export default function InvestmentOptionsCards() {
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                Version 1: With Pricing ($3k / $6k)
+                Version 1: With Pricing ($5k / $7.5k)
               </button>
               <button
                 type="button"
@@ -62,12 +62,78 @@ export default function InvestmentOptionsCards() {
         <div className="mb-8 flex items-center justify-between font-mono text-xs text-muted-foreground uppercase tracking-widest border-l-2 border-accent pl-4 py-1">
           <span>
             {viewMode === "priced"
-              ? "Showing Version 1 — Standard Investment Breakdown ($3,000 / $6,000)"
+              ? "Showing Version 1 — Standard Investment Breakdown ($5,000 / $7,500)"
               : "Showing Version 2 — Deliverables & Scope Proposal (Price Points Excluded)"}
           </span>
           <span className="hidden sm:inline text-accent font-serif italic text-sm font-normal">
             REV PRODUCTIONS × EPIC DRONE TOURS
           </span>
+        </div>
+
+        {/* Team Responsibilities & Operational Scope Division */}
+        <div className="mb-10 rounded-[var(--radius-card)] border border-border bg-card/60 p-6 md:p-8 relative overflow-hidden">
+          <div className="hidden sm:block absolute top-0 right-0 px-4 py-1 text-[10px] font-mono uppercase tracking-widest bg-accent/20 text-accent border-b border-l border-border rounded-bl">
+            Operational Scope & Division
+          </div>
+          
+          <h4 className="font-mono text-xs uppercase tracking-wider text-muted-foreground mb-6 font-semibold flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-accent animate-pulse" />
+            Co-Production Team Responsibilities & Specifications
+          </h4>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            {/* REV Productions */}
+            <div className="flex flex-col gap-3 rounded-[var(--radius-card)] border border-border/70 bg-background/50 p-5">
+              <div className="flex items-center justify-between border-b border-border/60 pb-3">
+                <span className="font-sans font-extrabold uppercase text-sm tracking-tight text-foreground flex items-center gap-2">
+                  <span className="text-accent font-serif">✦</span> REV Productions
+                </span>
+                <span className="font-mono text-[10px] text-accent uppercase tracking-widest font-semibold">
+                  Management & Post-Production
+                </span>
+              </div>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                REV Productions will handle overall <strong className="text-foreground font-semibold">project management</strong>, master film <strong className="text-foreground font-semibold">editing</strong>, color grading, sound design, and <strong className="text-foreground font-semibold">on-site logistics</strong> coordination with Porsche San Diego leadership.
+              </p>
+              <div className="flex flex-wrap gap-2 mt-1">
+                <span className="px-2.5 py-1 text-[10px] font-mono uppercase bg-muted/80 text-foreground rounded border border-border/50">
+                  Project Management
+                </span>
+                <span className="px-2.5 py-1 text-[10px] font-mono uppercase bg-muted/80 text-foreground rounded border border-border/50">
+                  Post-Production Editing
+                </span>
+                <span className="px-2.5 py-1 text-[10px] font-mono uppercase bg-muted/80 text-foreground rounded border border-border/50">
+                  On-Site Logistics
+                </span>
+              </div>
+            </div>
+
+            {/* Epic Drone Tours */}
+            <div className="flex flex-col gap-3 rounded-[var(--radius-card)] border border-border/70 bg-background/50 p-5">
+              <div className="flex items-center justify-between border-b border-border/60 pb-3">
+                <span className="font-sans font-extrabold uppercase text-sm tracking-tight text-foreground flex items-center gap-2">
+                  <span className="text-accent font-serif">✦</span> Epic Drone Tours
+                </span>
+                <span className="font-mono text-[10px] text-accent uppercase tracking-widest font-semibold">
+                  Flight & Filming Ops
+                </span>
+              </div>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Epic Drone Tours will handle the <strong className="text-foreground font-semibold">FPV flight planning</strong>, FAA Part 107 flight compliance, airspace authorization, dual-pilot precision <strong className="text-foreground font-semibold">execution</strong>, and high-speed aerial <strong className="text-foreground font-semibold">filming</strong>.
+              </p>
+              <div className="flex flex-wrap gap-2 mt-1">
+                <span className="px-2.5 py-1 text-[10px] font-mono uppercase bg-muted/80 text-foreground rounded border border-border/50">
+                  FPV Flight Planning
+                </span>
+                <span className="px-2.5 py-1 text-[10px] font-mono uppercase bg-muted/80 text-foreground rounded border border-border/50">
+                  Flight Execution
+                </span>
+                <span className="px-2.5 py-1 text-[10px] font-mono uppercase bg-muted/80 text-foreground rounded border border-border/50">
+                  FPV Filming
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Pricing / Proposal Cards Grid */}
@@ -99,7 +165,7 @@ export default function InvestmentOptionsCards() {
                   {viewMode === "priced" ? (
                     <>
                       <span className="text-3xl lg:text-4xl font-extrabold tracking-tight font-sans text-foreground">
-                        $3,000
+                        $5,000
                       </span>
                       <p className="text-[10px] font-mono text-muted-foreground uppercase mt-0.5">
                         project fee · USD
@@ -126,13 +192,13 @@ export default function InvestmentOptionsCards() {
                   <li className="flex items-start gap-3">
                     <span className="text-accent font-serif">✦</span>
                     <span>
-                      Complete on-site FPV aerial &amp; micro drone camera filming of guest route led by REV &amp; Epic Drone Tours (up to 6 hours).
+                      FPV flight planning, execution, and filming managed by Epic Drone Tours with dual-pilot Part 107 aerial ops.
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
                     <span className="text-accent font-serif">✦</span>
                     <span>
-                      Dual-pilot operation: FAA Part 107 certification, local San Diego airspace authorization, and facility safety compliance.
+                      On-site logistics and overall project management directed by REV Productions (up to 6 hours on location).
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
@@ -148,7 +214,7 @@ export default function InvestmentOptionsCards() {
             <div className="mt-8 border-t border-border pt-4">
               <div className="flex justify-between items-center font-mono text-sm font-semibold text-foreground">
                 <span>Deliverable Summary</span>
-                <span>{viewMode === "priced" ? "$3,000" : "Raw Media Handoff"}</span>
+                <span>{viewMode === "priced" ? "$5,000" : "Raw Media Handoff"}</span>
               </div>
               <p className="mt-3 text-xs leading-relaxed text-muted-foreground border-t border-border/30 pt-3">
                 Unedited RAW footage delivered directly to Porsche’s internal creative team without graphics, music, or baked-in color grades.
@@ -188,7 +254,7 @@ export default function InvestmentOptionsCards() {
                   {viewMode === "priced" ? (
                     <>
                       <span className="text-3xl lg:text-4xl font-extrabold tracking-tight font-sans text-accent">
-                        $6,000
+                        $7,500
                       </span>
                       <p className="text-[10px] font-mono text-muted-foreground uppercase mt-0.5">
                         project fee · USD
@@ -215,19 +281,19 @@ export default function InvestmentOptionsCards() {
                   <li className="flex items-start gap-3">
                     <span className="text-accent font-serif">✦</span>
                     <span>
-                      Complete joint FPV drone production package with dual-pilot coverage from REV &amp; Epic Drone Tours.
+                      Complete FPV flight planning, execution, and filming handled by Epic Drone Tours.
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
                     <span className="text-accent font-serif">✦</span>
                     <span>
-                      Cinema-grade post-production: DaVinci color grading matched to Porsche luxury vehicle finishes, gyro stabilization, and invisible speed ramps.
+                      Full post-production editing, DaVinci color grading matched to Porsche vehicle finishes, stabilization, and commercial sound design by REV Productions.
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
                     <span className="text-accent font-serif">✦</span>
                     <span>
-                      Licensed commercial sound design, subtle Porsche dealership wayfinding overlays, and two consolidated revision rounds.
+                      Turnkey project management and on-site logistics by REV Productions, with subtle Porsche dealership wayfinding overlays and two revision rounds.
                     </span>
                   </li>
                 </ul>
@@ -237,7 +303,7 @@ export default function InvestmentOptionsCards() {
             <div className="mt-8 border-t border-border pt-4">
               <div className="flex justify-between items-center font-mono text-sm font-semibold text-foreground">
                 <span>Deliverable Summary</span>
-                <span className="text-accent text-lg">{viewMode === "priced" ? "$6,000" : "Finished Film Master"}</span>
+                <span className="text-accent text-lg">{viewMode === "priced" ? "$7,500" : "Finished Film Master"}</span>
               </div>
               <p className="mt-3 text-xs leading-relaxed text-muted-foreground border-t border-border/30 pt-3">
                 Turnkey cinematic welcome video ready for immediate digital, website, and showroom display. Delivery within 7–10 business days.
