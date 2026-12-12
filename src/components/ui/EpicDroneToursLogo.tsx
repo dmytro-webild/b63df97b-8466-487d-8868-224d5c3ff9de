@@ -15,9 +15,9 @@ type EpicDroneToursLogoProps = {
 
 export default function EpicDroneToursLogo({ className, size = "md" }: EpicDroneToursLogoProps) {
   const heightClass = {
-    sm: "h-6",
-    md: "h-8",
-    lg: "h-11",
+    sm: "h-4.5 sm:h-6",
+    md: "h-6 sm:h-8",
+    lg: "h-8 sm:h-11",
   }[size];
 
   return (
@@ -25,7 +25,7 @@ export default function EpicDroneToursLogo({ className, size = "md" }: EpicDrone
       src={EPIC_OFFICIAL_LOGO_SRC}
       alt="Epic Drone Tours Official Logo"
       decoding="async"
-      className={cn("w-auto object-contain select-none mix-blend-screen contrast-125 brightness-110", heightClass, className)}
+      className={cn("w-auto object-contain select-none mix-blend-screen contrast-125 brightness-110 shrink-0", heightClass, className)}
     />
   );
 }

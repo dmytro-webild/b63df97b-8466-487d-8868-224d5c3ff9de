@@ -161,7 +161,7 @@ export default function InvestmentOptionsCards() {
             >
               <div>
                 <div className="flex items-center gap-3 border-b border-border/50 pb-4">
-                  <RevLogo size="md" />
+                  <RevLogo size="md" className="h-6 sm:h-8 shrink-0" />
                   <div>
                     <h4 className="font-sans font-bold text-sm uppercase tracking-tight">REV Productions</h4>
                     <p className="font-mono text-[10px] text-muted-foreground uppercase tracking-wider">Project Oversight & Post-Production</p>
@@ -201,7 +201,7 @@ export default function InvestmentOptionsCards() {
             >
               <div>
                 <div className="flex items-center gap-3 border-b border-border/50 pb-4">
-                  <EpicDroneToursLogo size="md" />
+                  <EpicDroneToursLogo size="md" className="h-6 sm:h-8 shrink-0" />
                   <div>
                     <h4 className="font-sans font-bold text-sm uppercase tracking-tight">Epic Drone Tours</h4>
                     <p className="font-mono text-[10px] text-muted-foreground uppercase tracking-wider">FPV Flight Operations & Filming</p>
