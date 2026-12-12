@@ -6,7 +6,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 import CharacterStaggerButton from "@/components/library/osmo/buttons/CharacterStaggerButton";
-import PorscheLogo from "@/components/ui/PorscheLogo";
+import CoBrandedLogos from "@/components/ui/CoBrandedLogos";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -112,11 +112,7 @@ const NavbarMenuPill = ({
         {logoSrc ? (
           <img src={logoSrc} alt={brand} decoding="async" className="h-[2.5rem] w-auto max-w-[8rem] object-contain" />
         ) : (
-          <div className="flex items-center gap-2">
-            <PorscheLogo variant="crest" size="sm" />
-            <span className="font-semibold tracking-wider font-sans text-xs lg:text-sm">{brand}</span>
-            {mark && <span className="font-serif italic text-accent font-normal text-xs lg:text-sm">{mark}</span>}
-          </div>
+          <CoBrandedLogos variant="navbar" size="sm" />
         )}
       </a>
 
