@@ -1,8 +1,11 @@
-import { useEffect, useState } from "react";
+"use client";
+
 import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { useKitMotion } from "@/components/kit/kitMotion";
+import JetexTitle from "@/components/kit/JetexTitle";
+import ColorBlockReveal from "@/components/animation/ColorBlockReveal";
+import CharacterStaggerButton from "@/components/library/osmo/buttons/CharacterStaggerButton";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -20,143 +23,81 @@ type HeroShapeSplitProps = {
   className?: string;
 };
 
-const RollLink = ({ text, href, show, delay }: Button & { show: boolean; delay: number }) => {
-  const reduce = useReducedMotion();
-  const { ease, slow } = useKitMotion();
-  const letters = Array.from(text);
-  return (
-    <motion.a
-      href={href}
-      initial={reduce ? false : { opacity: 0, y: 16 }}
-      animate={show ? { opacity: 1, y: 0 } : undefined}
-      transition={{ duration: slow, ease, delay }}
-      className="btn-link group w-full max-w-[15.5rem] justify-between gap-[1rem] border-b border-foreground/25 py-[0.75rem] lg:w-[12.75rem] lg:py-[0.5rem]"
-    >
-      <div className="relative min-w-0 overflow-hidden">
-        <p className="sr-only">{text}</p>
-        <div aria-hidden="true" className="flex">
-          {letters.map((char, i) => (
-            <div
-              key={i}
-              style={{ transitionDelay: `${i * 0.015}s` }}
-              className="relative whitespace-pre transition-transform duration-[450ms] ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:-translate-y-full motion-reduce:transition-none"
-            >
-              {char}
-              <div className="absolute left-0 top-full">{char}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-      <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" className="size-[0.75rem] shrink-0 transition-transform duration-[450ms] ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:-translate-y-[2px] group-hover:translate-x-[2px]">
-        <path d="M2.5 9.5l7-7M3.5 2.5h6v6" stroke="currentColor" strokeWidth="1" />
-      </svg>
-    </motion.a>
-  );
-};
+const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
 
 const HeroShapeSplit = ({
-  tag = "00 / Intro",
-  title = "Brands people remember.",
-  description = "Identity, websites and digital products for founders with something to say.",
-  primaryButton = { text: "Start a project", href: "#contact" },
-  secondaryButton = { text: "See our work", href: "#gallery" },
-  scrollLabel = "Scroll to discover",
+  tag = "PORSCHE SAN DIEGO · PROJECT PROPOSAL",
+  title = "A guided welcome through Porsche San Diego",
+  description = "A smooth, cinematic route that helps guests understand the dealership before they arrive, while making every touchpoint feel considered.",
+  primaryButton = { text: "Review options", href: "#options" },
+  secondaryButton = { text: "The Guest Route", href: "#route" },
+  scrollLabel = "Scroll to discover proposal",
   introDelay = 0,
   ariaLabel,
   className,
 }: HeroShapeSplitProps) => {
-  const reduce = useReducedMotion();
-  const { ease, slow } = useKitMotion();
-  const [go, setGo] = useState(introDelay <= 0);
-  const tagChars = Array.from(tag);
-  const words = title.trim().split(/\s+/).filter(Boolean);
+  const reduce = useReducedMotion() ?? false;
 
-  useEffect(() => {
-    if (go) return;
-    const start = () => setGo(true);
-    const fallback = window.setTimeout(start, (introDelay + 1.5) * 1000);
-    window.addEventListener("kit:intro", start);
-    return () => {
-      window.clearTimeout(fallback);
-      window.removeEventListener("kit:intro", start);
-    };
-  }, [go, introDelay]);
+  // Split title into heavy title and serif subtitle if suitable
+  const titleParts = title.split(" through ");
+  const heavy = titleParts[0] ? `${titleParts[0]} THROUGH` : title;
+  const serif = titleParts[1] ? titleParts[1] : undefined;
 
   return (
-    <section
-      aria-label={ariaLabel ?? "Intro"}
-      className={cn("relative overflow-x-clip text-foreground", className)}
-    >
-      <div className="relative min-h-svh overflow-hidden">
-        <div className="relative mx-auto flex min-h-svh w-[var(--container)] flex-col pb-[clamp(4rem,12svh,7rem)] pt-[clamp(6.5rem,15svh,10rem)] lg:pt-[clamp(7rem,17svh,10rem)]">
-          <div className="relative z-10 flex flex-col items-start lg:w-1/2 lg:pr-[var(--gap)]">
-            <div className="flex items-center gap-[0.875rem] font-mono text-[length:var(--text-label)] uppercase leading-[1.5]">
-              <p className="sr-only">{tag}</p>
-              <div aria-hidden="true" className="flex whitespace-nowrap">
-                {tagChars.map((char, i) => (
-                  <motion.div
-                    key={i}
-                    initial={reduce ? false : { opacity: 0 }}
-                    animate={go ? { opacity: 1 } : undefined}
-                    transition={{ duration: 0.01, delay: i * 0.02 }}
-                    className="whitespace-pre"
-                  >
-                    {char}
-                  </motion.div>
-                ))}
-              </div>
-            </div>
+    <section aria-label={ariaLabel ?? "Intro"} className={cn("relative text-foreground py-[clamp(5rem,10vh,8rem)]", className)}>
+      <div className="relative mx-auto flex min-h-[85vh] w-[var(--container)] flex-col justify-between pt-[clamp(4rem,10vh,7rem)] pb-[clamp(2rem,5vh,4rem)]">
+        <div className="flex flex-col items-start max-w-[54rem]">
+          {tag && (
+            <ColorBlockReveal flow direction="right" colorClassName="bg-current" delay={introDelay + 0.1} inViewMargin="0px" className="mb-[clamp(1rem,2vw,1.5rem)] w-fit max-w-full">
+              <p className="text-[length:var(--text-label)] font-medium uppercase leading-[1.2] tracking-[var(--label-tracking)] text-muted-foreground">
+                {tag}
+              </p>
+            </ColorBlockReveal>
+          )}
 
-            <h1
-              aria-label={title}
-              className="mt-[1.75rem] text-balance text-[length:calc(var(--text-h1)*0.85)] leading-[1] tracking-[-0.05em] [overflow-wrap:anywhere] lg:mt-[2.5rem]"
+          <JetexTitle heavy={heavy} serif={serif} as="h1" delay={introDelay + 0.2} className="text-balance text-[length:calc(var(--text-display)*1.05)] leading-[0.88]" />
+
+          {description && (
+            <motion.p
+              initial={reduce ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, ease: EXPO_OUT, delay: introDelay + 0.4 }}
+              className="mt-[clamp(1.5rem,3vw,2.5rem)] max-w-[34rem] text-balance text-[length:var(--text-body-lg)] leading-[1.45] text-muted-foreground"
             >
-              {words.map((word, i) => (
-                <div key={i} aria-hidden="true" className="mr-[0.24em] inline-block overflow-hidden align-top pt-[0.08em] -mt-[0.08em] pb-[0.15em] -mb-[0.15em] last:mr-0">
-                  <motion.div
-                    initial={reduce ? false : { y: "110%" }}
-                    animate={go ? { y: "0%" } : undefined}
-                    transition={{ duration: slow, ease, delay: 0.3 + i * 0.04 }}
-                  >
-                    {word}
-                  </motion.div>
-                </div>
-              ))}
-            </h1>
+              {description}
+            </motion.p>
+          )}
 
-            {description && (
-              <motion.p
-                initial={reduce ? false : { opacity: 0, y: 16 }}
-                animate={go ? { opacity: 1, y: 0 } : undefined}
-                transition={{ duration: slow, ease, delay: 0.12 }}
-                className="mt-[1.25rem] max-w-[34rem] text-balance text-[length:var(--text-body)] leading-[1.5] tracking-[-0.025em] lg:mt-[1.5rem]"
-              >
-                {description}
-              </motion.p>
-            )}
-
-            {(primaryButton || secondaryButton) && (
-              <div className="mt-[1.5rem] flex w-full flex-col lg:mt-[2.25rem] lg:flex-row lg:flex-wrap lg:gap-x-[1.5rem] lg:gap-y-[1rem]">
-                {primaryButton && <RollLink {...primaryButton} show={go} delay={0.2} />}
-                {secondaryButton && <RollLink {...secondaryButton} show={go} delay={0.26} />}
-              </div>
-            )}
-          </div>
-
-          {scrollLabel && (
+          {(primaryButton || secondaryButton) && (
             <motion.div
-              initial={reduce ? false : { opacity: 0 }}
-              animate={go ? { opacity: 1 } : undefined}
-              transition={{ duration: slow, ease, delay: 0.5 }}
-              className="absolute bottom-[clamp(1.5rem,5svh,3.5rem)] left-0 hidden items-center gap-[0.75rem] font-mono text-[length:var(--text-label)] uppercase leading-[1.5] text-muted-foreground lg:flex"
+              initial={reduce ? false : { opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, ease: EXPO_OUT, delay: introDelay + 0.5 }}
+              className="mt-[clamp(2rem,4vw,3rem)] flex flex-wrap items-center gap-4"
             >
-              <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" className="size-[0.75rem]">
-                <path d="M6 1.5v9M2.5 7L6 10.5 9.5 7" stroke="currentColor" strokeWidth="1" />
-              </svg>
-              <p className="whitespace-nowrap">{scrollLabel}</p>
+              {primaryButton && (
+                <CharacterStaggerButton unstyled text={primaryButton.text} href={primaryButton.href} className="btn-primary min-h-[3rem] px-6" />
+              )}
+              {secondaryButton && (
+                <CharacterStaggerButton unstyled text={secondaryButton.text} href={secondaryButton.href} className="btn-secondary min-h-[3rem] px-6" />
+              )}
             </motion.div>
           )}
         </div>
+
+        {scrollLabel && (
+          <motion.div
+            initial={reduce ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.9, ease: EXPO_OUT, delay: introDelay + 0.6 }}
+            className="mt-[clamp(3rem,6vh,5rem)] flex items-center gap-[0.75rem] font-mono text-[length:var(--text-label)] uppercase leading-[1.5] text-muted-foreground"
+          >
+            <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" className="size-[0.75rem]">
+              <path d="M6 1.5v9M2.5 7L6 10.5 9.5 7" stroke="currentColor" strokeWidth="1" />
+            </svg>
+            <p className="whitespace-nowrap">{scrollLabel}</p>
+          </motion.div>
+        )}
       </div>
     </section>
   );
