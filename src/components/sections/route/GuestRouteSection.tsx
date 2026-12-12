@@ -16,52 +16,52 @@ const routeSteps: RouteStep[] = [
     id: "01",
     number: "01",
     title: "Welcome & exterior",
-    description: "Establish the location, entrance and first impression.",
+    description: "Exterior arrival & first impression.",
   },
   {
     id: "02",
     number: "02",
     title: "Guest parking",
-    description: "Show where visitors should park on arrival.",
+    description: "Dedicated visitor parking.",
     label: "Guest Parking",
   },
   {
     id: "03",
     number: "03",
     title: "Service reception",
-    description: "Guide guests to the service entrance and assistance point.",
+    description: "Service reception & drop-off.",
     label: "Service",
   },
   {
     id: "04",
     number: "04",
     title: "Lower showroom",
-    description: "Introduce the vehicle displays and layout.",
+    description: "Lower showroom vehicle display.",
   },
   {
     id: "05",
     number: "05",
     title: "Coffee & amenities",
-    description: "Show the hospitality touchpoints that make the visit comfortable.",
+    description: "Espresso & guest lounge.",
     label: "Coffee",
   },
   {
     id: "06",
     number: "06",
     title: "Restrooms",
-    description: "Make essential guest facilities easy to identify.",
+    description: "Guest facilities.",
   },
   {
     id: "07",
     number: "07",
     title: "New-car showroom",
-    description: "Reveal the vehicles and the main showroom environment.",
+    description: "New-car main showroom.",
   },
   {
     id: "08",
     number: "08",
     title: "Sales offices",
-    description: "Finish at the place guests can meet the dealership team.",
+    description: "Sales consultation offices.",
     label: "Sales",
   },
 ];
@@ -97,8 +97,8 @@ export default function GuestRouteSection() {
             </div>
             <JetexTitle heavy="A CLEAR ROUTE," serif="in one fluid experience" />
           </div>
-          <p className="max-w-[26rem] text-[length:var(--text-body-lg)] text-muted-foreground">
-            The camera leads guests from arrival to the point where they can meet the Porsche team.
+          <p className="max-w-[24rem] text-[length:var(--text-body-lg)] text-muted-foreground">
+            A continuous visual route connecting arrival through to sales.
           </p>
         </div>
 
@@ -135,30 +135,20 @@ export default function GuestRouteSection() {
         </ol>
 
         {/* Technical Strategy Callout Cards */}
-        <div className="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-2">
-          <ColorBlockReveal flow direction="right" colorClassName="bg-current" delay={0.1} className="rounded-[var(--radius-card)]" contentClassName="kit-card p-8 h-full flex flex-col justify-between border border-border">
-            <div>
-              <span className="font-mono text-xs uppercase text-accent tracking-wider font-semibold">Recommended Camera Approach</span>
-              <h3 className="mt-3 text-2xl font-extrabold uppercase tracking-tight font-sans">Precision Stabilized & FPV Motion</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Use a stabilized camera for tighter interior areas, with controlled FPV movement only in open, cleared spaces where the dealership approves it. Use an exterior drone shot only after the pilot, site and airspace checks.
-              </p>
-            </div>
-            <p className="mt-6 text-xs leading-relaxed text-muted-foreground italic border-t border-border/50 pt-4 font-serif">
-              “Concealed edits at natural turns can create a continuous feel without promising a single take. Keep movement smooth and measured.”
+        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <ColorBlockReveal flow direction="right" colorClassName="bg-current" delay={0.1} className="rounded-[var(--radius-card)]" contentClassName="kit-card p-6 border border-border">
+            <span className="font-mono text-xs uppercase text-accent tracking-wider font-semibold">Camera Approach</span>
+            <h3 className="mt-2 text-xl font-extrabold uppercase tracking-tight font-sans">Precision Stabilized & FPV Motion</h3>
+            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+              Stabilized micro-drones for interior areas and controlled FPV flight for cleared open spaces.
             </p>
           </ColorBlockReveal>
 
-          <ColorBlockReveal flow direction="right" colorClassName="bg-current" delay={0.2} className="rounded-[var(--radius-card)]" contentClassName="kit-card p-8 h-full flex flex-col justify-between border border-border">
-            <div>
-              <span className="font-mono text-xs uppercase text-muted-foreground tracking-wider font-semibold">Wayfinding That Stays Subtle</span>
-              <h3 className="mt-3 text-2xl font-extrabold uppercase tracking-tight font-sans">Restrained Area Labeling</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Use brief area labels only at decision points: <strong className="text-foreground font-semibold">“Guest Parking,”</strong> <strong className="text-foreground font-semibold">“Service,”</strong> <strong className="text-foreground font-semibold">“Coffee,”</strong> and <strong className="text-foreground font-semibold">“Sales.”</strong> Let the facility and vehicles carry the visual story.
-              </p>
-            </div>
-            <p className="mt-6 text-xs leading-relaxed text-muted-foreground italic border-t border-border/50 pt-4 font-serif">
-              “The visual direction is premium and restrained: clean framing, considered motion and no dramatic or high-speed maneuvers.”
+          <ColorBlockReveal flow direction="right" colorClassName="bg-current" delay={0.2} className="rounded-[var(--radius-card)]" contentClassName="kit-card p-6 border border-border">
+            <span className="font-mono text-xs uppercase text-muted-foreground tracking-wider font-semibold">Wayfinding</span>
+            <h3 className="mt-2 text-xl font-extrabold uppercase tracking-tight font-sans">Minimal Area Labels</h3>
+            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+              Subtle area callouts at key decision points: Guest Parking, Service, Coffee, and Sales.
             </p>
           </ColorBlockReveal>
         </div>
