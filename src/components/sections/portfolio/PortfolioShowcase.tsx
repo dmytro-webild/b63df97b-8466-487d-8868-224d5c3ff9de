@@ -64,27 +64,27 @@ export default function PortfolioShowcase() {
           </div>
 
           <div className="lg:col-span-4 flex flex-col justify-between gap-4">
-            <ColorBlockReveal flow direction="right" colorClassName="bg-current" delay={0.15} className="rounded-[var(--radius-card)] flex-1" contentClassName="kit-card p-6 border border-border h-full flex flex-col justify-center">
+            <ColorBlockReveal flow direction="right" colorClassName="bg-current" delay={0.15} className="rounded-[var(--radius-card)] flex-1" contentClassName="kit-card p-5 border border-border h-full flex flex-col justify-center">
               <span className="font-mono text-xs uppercase text-accent font-semibold">01 / Proximity Flight</span>
-              <h4 className="mt-2 text-lg font-extrabold uppercase font-sans">Indoor & Outdoor Seamless Flow</h4>
-              <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
-                Navigating tight interior spaces, showrooms, and service areas with custom lightweight micro-drones.
+              <h4 className="mt-1 text-base font-extrabold uppercase font-sans">Indoor & Outdoor Flow</h4>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Navigating tight interior spaces, showrooms, and service bays with custom micro-drones.
               </p>
             </ColorBlockReveal>
 
-            <ColorBlockReveal flow direction="right" colorClassName="bg-current" delay={0.25} className="rounded-[var(--radius-card)] flex-1" contentClassName="kit-card p-6 border border-border h-full flex flex-col justify-center">
+            <ColorBlockReveal flow direction="right" colorClassName="bg-current" delay={0.25} className="rounded-[var(--radius-card)] flex-1" contentClassName="kit-card p-5 border border-border h-full flex flex-col justify-center">
               <span className="font-mono text-xs uppercase text-muted-foreground font-semibold">02 / Dynamic Framing</span>
-              <h4 className="mt-2 text-lg font-extrabold uppercase font-sans">Restrained & Elegant Motion</h4>
-              <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
-                Clean framing with concealed edits at natural turns to maintain a single continuous guest journey.
+              <h4 className="mt-1 text-base font-extrabold uppercase font-sans">Elegant Motion</h4>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Clean framing with concealed edits at natural turns for a continuous guest journey.
               </p>
             </ColorBlockReveal>
 
-            <ColorBlockReveal flow direction="right" colorClassName="bg-current" delay={0.35} className="rounded-[var(--radius-card)] flex-1" contentClassName="kit-card p-6 border border-border h-full flex flex-col justify-center">
+            <ColorBlockReveal flow direction="right" colorClassName="bg-current" delay={0.35} className="rounded-[var(--radius-card)] flex-1" contentClassName="kit-card p-5 border border-border h-full flex flex-col justify-center">
               <span className="font-mono text-xs uppercase text-accent font-semibold">03 / Color & Master</span>
-              <h4 className="mt-2 text-lg font-extrabold uppercase font-sans">DaVinci Color Grade</h4>
-              <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
-                Custom color pipeline engineered to match Porsche luxury vehicle paint finishes and lighting environment.
+              <h4 className="mt-1 text-base font-extrabold uppercase font-sans">DaVinci Color Grade</h4>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Custom color pipeline engineered to match Porsche vehicle finishes.
               </p>
             </ColorBlockReveal>
           </div>

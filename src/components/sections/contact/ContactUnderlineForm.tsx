@@ -84,7 +84,7 @@ const ContactUnderlineForm = ({
           </div>
           <JetexTitle heavy="CONFIRM GUEST ROUTE," serif="and target window" />
           <p className="mt-4 text-[length:var(--text-body-lg)] leading-[1.45] text-muted-foreground max-w-[28rem]">
-            Could we set up a short call to confirm the guest route, filming conditions and target window? We can then align on the best capture approach before locking the production date.
+            Select a proposal option and schedule a call to align on dates and filming conditions.
           </p>
         </div>
 

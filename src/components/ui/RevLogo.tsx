@@ -24,7 +24,7 @@ export default function RevLogo({ className, size = "md" }: RevLogoProps) {
       src={REV_OFFICIAL_LOGO_SRC}
       alt="REV Productions Official Logo"
       decoding="async"
-      className={cn("w-auto object-contain rounded-sm shadow-sm select-none", heightClass, className)}
+      className={cn("w-auto object-contain select-none mix-blend-screen contrast-125 brightness-110", heightClass, className)}
     />
   );
 }

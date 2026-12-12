@@ -27,7 +27,7 @@ const SERIF_KEYWORDS = ["sophisticated", "luxury", "performance", "precision", "
 const AboutStatementBand = ({
   tag = "01 / EXPERIENCE",
   title = "Sophisticated luxury multiplied by exceptional performance.",
-  description = "REV brings the Porsche experience into motion, pairing Porsche’s performance and precision with a warm, easy-to-follow guest journey.",
+  description = "REV Productions & Epic Drone Tours bring the Porsche experience into motion.",
   button = { text: "Explore production plan", href: "#plan" },
   visionTag = "02 / PROPOSAL OBJECTIVE",
   items = [
@@ -35,7 +35,7 @@ const AboutStatementBand = ({
     { title: "FPV & STABILIZED" },
     { title: "SUBTLE WAYFINDING" },
   ],
-  line = "✦ Prepared December 10, 2026 · Draft for Ismail's Review",
+  line = "✦ Prepared December 10, 2026 · Proposal Draft for Ismail",
   ariaLabel,
   className,
 }: AboutStatementBandProps) => {

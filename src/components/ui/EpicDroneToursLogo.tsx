@@ -13,29 +13,19 @@ type EpicDroneToursLogoProps = {
   badgeBg?: boolean;
 };
 
-export default function EpicDroneToursLogo({ className, size = "md", badgeBg = true }: EpicDroneToursLogoProps) {
+export default function EpicDroneToursLogo({ className, size = "md" }: EpicDroneToursLogoProps) {
   const heightClass = {
-    sm: "h-5",
-    md: "h-7",
-    lg: "h-9",
+    sm: "h-6",
+    md: "h-8",
+    lg: "h-11",
   }[size];
 
-  const imgElement = (
+  return (
     <img
       src={EPIC_OFFICIAL_LOGO_SRC}
       alt="Epic Drone Tours Official Logo"
       decoding="async"
-      className={cn("w-auto object-contain select-none", heightClass, className)}
+      className={cn("w-auto object-contain select-none mix-blend-screen contrast-125 brightness-110", heightClass, className)}
     />
   );
-
-  if (badgeBg) {
-    return (
-      <div className="bg-white px-2 py-1 rounded flex items-center justify-center shadow-sm shrink-0">
-        {imgElement}
-      </div>
-    );
-  }
-
-  return imgElement;
 }

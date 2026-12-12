@@ -26,7 +26,7 @@ export default function PorscheLogo({ variant = "combined", className, size = "m
           src={PORSCHE_OFFICIAL_LOGO_SRC}
           alt="Porsche Official Logo"
           decoding="async"
-          className={cn("w-auto object-contain rounded-sm shadow-sm", heightClass)}
+          className={cn("w-auto object-contain select-none mix-blend-screen contrast-125 brightness-110", heightClass)}
         />
         <span className="font-sans font-black tracking-[0.25em] text-foreground uppercase text-xs lg:text-sm">
           PORSCHE
@@ -40,7 +40,7 @@ export default function PorscheLogo({ variant = "combined", className, size = "m
       src={PORSCHE_OFFICIAL_LOGO_SRC}
       alt="Porsche Official Logo"
       decoding="async"
-      className={cn("w-auto object-contain rounded-sm shadow-sm select-none", heightClass, className)}
+      className={cn("w-auto object-contain select-none mix-blend-screen contrast-125 brightness-110", heightClass, className)}
     />
   );
 }

@@ -22,23 +22,23 @@ const EASE: [number, number, number, number] = [0.65, 0.05, 0, 1];
 const DEFAULT_ITEMS: Question[] = [
   {
     title: "FAA Part 107 certification and airspace authorization?",
-    description: "All commercial drone work is planned and executed with a Part 107-certified pilot. Before production, we confirm pilot certificate currency, property permission, and any required airspace authorizations. No flights over guests or moving vehicles."
+    description: "All commercial drone work is executed by a Part 107-certified pilot with full property permission and required airspace authorizations."
   },
   {
     title: "How will dealership operations be protected?",
-    description: "We schedule an estimated 5–6 hour low-traffic window to minimize disruption to staff and visiting clients, maintaining controlled camera movement at all times."
+    description: "Filming is scheduled during a 5–6 hour low-traffic window to ensure zero disruption to staff and visiting guests."
   },
   {
     title: "What is the delivery timeline for final deliverables?",
-    description: "For Option 1 (Capture Only), native-resolution original footage is handed off within 2–3 business days. For Option 2 (Capture + Editing), the first cut master is delivered within 7–10 business days."
+    description: "RAW footage handoff in 2–3 business days; finished master film delivered in 7–10 business days."
   },
   {
     title: "How are subtle wayfinding labels styled?",
-    description: "Wayfinding labels appear briefly only at key decision points ('Guest Parking', 'Service', 'Coffee', 'Sales') using clean, minimalist typography that keeps the visual focus entirely on the vehicles and facility."
+    description: "Minimalist overlays appear briefly at decision points ('Guest Parking', 'Service', 'Coffee', 'Sales') without distracting from the facility."
   },
   {
-    title: "What is included in the two revision rounds?",
-    description: "Option 2 includes two consolidated rounds of client feedback to refine pacing, color correction, stabilization, and instrumental music placement before final master delivery."
+    title: "What is included in the revision rounds?",
+    description: "Option 2 includes two rounds of feedback to refine pacing, color grading, stabilization, and music placement."
   }
 ];
 
