@@ -4,7 +4,6 @@ import GuestRouteSection from "@/components/sections/route/GuestRouteSection";
 import ProductionPlanGrid from "@/components/sections/plan/ProductionPlanGrid";
 import InvestmentOptionsCards from "@/components/sections/pricing/InvestmentOptionsCards";
 import PortfolioShowcase from "@/components/sections/portfolio/PortfolioShowcase";
-import TestimonialPortraitQuote from "@/components/sections/testimonial/TestimonialPortraitQuote";
 import FaqHairlineIndex from "@/components/sections/faq/FaqHairlineIndex";
 import ContactUnderlineForm from "@/components/sections/contact/ContactUnderlineForm";
 import ModelStage from "@/components/kit/ModelStage";
@@ -95,36 +94,6 @@ export default function HomePage() {
 
       <div id="portfolio" data-webild-section="PortfolioShowcase" data-webild-section-id="PortfolioShowcase-1" data-section="portfolio" className="relative z-[45]">
         <PortfolioShowcase />
-      </div>
-
-      <div id="testimonial" data-webild-section="TestimonialPortraitQuote" data-webild-section-id="TestimonialPortraitQuote-1" data-section="testimonial" className="relative z-[45]">
-        <TestimonialPortraitQuote
-          label="05 / Client Endorsements"
-          title="Trusted by luxury visual directors"
-          items={[
-            {
-              quote: "REV Productions and Epic Drone Tours delivered insane FPV drone tracking shots for our automotive shoot. The 10-bit RAW footage and precision framing at high speeds were unmatched.",
-              name: "Jordan Hayes",
-              role: "Executive Producer, Coastal Media",
-              imageSrc: "https://img.b2bpic.net/free-photo/young-attractive-student-is-carrying-special-lamp-while-posing-photographer_613910-12972.jpg?_wi=2",
-              imageAlt: "Portrait of Executive Producer Jordan Hayes"
-            },
-            {
-              quote: "Working with the REV x Epic Drone Tours team on high-velocity luxury sets gives us complete confidence. Their zero-downtime workflow and real-time FPV feed made live monitoring seamless.",
-              name: "Olivia Henderson",
-              role: "Creative Director, Apex Visuals",
-              imageSrc: "https://img.b2bpic.net/free-photo/smiling-woman-using-digital-tablet-home-office_329181-4278.jpg?_wi=2",
-              imageAlt: "Portrait of Creative Director Olivia Henderson"
-            },
-            {
-              quote: "Their customized heavy-lift micro drones captured smooth interior dealership dynamics flawlessly. REV and Epic Drone Tours bring true high-performance cinematic motion to luxury commercial sets.",
-              name: "Kevin Ramirez",
-              role: "Commercial Director, Pacific Motion",
-              imageSrc: "https://img.b2bpic.net/free-photo/confident-african-american-businessman-brown-classic-jacket-isolated-dark-background_613910-6622.jpg?_wi=2",
-              imageAlt: "Portrait of Commercial Director Kevin Ramirez"
-            }
-          ]}
-        />
       </div>
 
       <div id="faq" data-webild-section="FaqHairlineIndex" data-webild-section-id="FaqHairlineIndex-1" data-section="faq" className="relative z-[45]">
