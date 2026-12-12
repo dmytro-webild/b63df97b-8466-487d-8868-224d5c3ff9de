@@ -8,31 +8,36 @@ export default function Layout() {
       <header data-webild-section="Header">
         <NavbarMenuPill
           brand="Rev Productions"
+          mark="× Porsche"
           navItems={[
             {
               name: "Overview",
               href: "#about"
             },
             {
-              name: "Capabilities",
-              href: "#services"
+              name: "Guest Route",
+              href: "#route"
             },
             {
-              name: "Performance",
-              href: "#metrics"
+              name: "Production Plan",
+              href: "#plan"
             },
             {
-              name: "Logistics",
-              href: "#faq"
+              name: "Investment Options",
+              href: "#options"
             },
             {
-              name: "Initiate",
+              name: "Portfolio",
+              href: "#portfolio"
+            },
+            {
+              name: "Confirm Call",
               href: "#contact"
             }
           ]}
           contact={{
-            text: "hello@revproductions.com",
-            href: "mailto:hello@revproductions.com"
+            text: "revvideoproductions.com",
+            href: "https://www.revvideoproductions.com/"
           }}
         />
       </header>
@@ -41,27 +46,27 @@ export default function Layout() {
       </main>
       <footer data-webild-section="Footer" data-section="footer" className="relative z-[45]">
         <FooterWordmarkLanding
-          brand="Rev Productions"
+          brand="Rev Productions × Porsche"
           links={[
             {
-              text: "Capabilities",
-              href: "#services"
+              text: "Guest Route (01–08)",
+              href: "#route"
             },
             {
-              text: "Technical Metrics",
-              href: "#metrics"
+              text: "Production Plan",
+              href: "#plan"
             },
             {
-              text: "Production Contact",
-              href: "#contact"
+              text: "Investment Options",
+              href: "#options"
             },
             {
-              text: "Privacy Policy",
-              href: "#"
+              text: "REV Portfolio",
+              href: "https://www.revvideoproductions.com/"
             }
           ]}
-          tagline="Precision aerial tracking and cinematic production engineered for Porsche performance."
-          copyright="© 2026 Rev Productions. All rights reserved. San Diego, CA."
+          tagline="Sophisticated luxury multiplied by exceptional performance. Prepared December 10, 2026."
+          copyright="© 2026 REV Productions. Proposal Draft for Ismail's Review · Porsche San Diego."
         />
       </footer>
     </div>

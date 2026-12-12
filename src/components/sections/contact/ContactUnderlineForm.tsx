@@ -1,8 +1,8 @@
-import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useId, useState } from "react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { useKitMotion } from "@/components/kit/kitMotion";
+import JetexTitle from "@/components/kit/JetexTitle";
+import ColorBlockReveal from "@/components/animation/ColorBlockReveal";
 import { useSiteForm } from "@/components/kit/submitForm";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
@@ -22,131 +22,142 @@ type ContactUnderlineFormProps = {
   className?: string;
 };
 
+const DEFAULT_FIELDS: Field[] = [
+  {
+    name: "name",
+    label: "Dealership Representative",
+    placeholder: "Your name and role",
+    required: true
+  },
+  {
+    name: "email",
+    label: "Email Address",
+    type: "email",
+    placeholder: "",
+    required: true
+  },
+  {
+    name: "target_window",
+    label: "Preferred Filming Window",
+    placeholder: "e.g. Late Dec 2026 / Early Jan 2027"
+  },
+  {
+    name: "notes",
+    label: "Production & Facility Notes",
+    type: "textarea",
+    placeholder: "Confirm guest route preference or specific facility access notes...",
+    required: true
+  }
+];
+
+const DEFAULT_SERVICES = [
+  "Option 2: Capture + Editing ($4,900)",
+  "Option 1: Video Capture Only ($2,700)",
+  "Schedule Alignment Call",
+  "Custom Scope Request"
+];
+
 const ContactUnderlineForm = ({
-  title = "Tell us what you're building.",
-  fields = [
-    { name: "name", label: "Your name", placeholder: "Your full name", required: true },
-    { name: "email", label: "Your email", type: "email", placeholder: "you@company.com", required: true },
-    { name: "company", label: "Company or website", placeholder: "Optional" },
-    { name: "message", label: "Project details", type: "textarea", placeholder: "What are you building, and what should change?", required: true },
-  ],
-  servicesLabel = "Service",
-  services = ["Brand identity", "Website", "Product design", "Motion", "Other"],
-  button = { text: "Send message" },
-  successText = "Sent, thank you",
-  sendingText = "Sending...",
-  errorText = "Not sent, please try again",
+  title = "Confirm Guest Route & Target Window",
+  fields = DEFAULT_FIELDS,
+  servicesLabel = "Select Investment Option",
+  services = DEFAULT_SERVICES,
+  button = { text: "Schedule Call & Confirm Window" },
+  successText = "Proposal response received. We will align on dates shortly.",
+  sendingText = "Submitting proposal response...",
+  errorText = "Failed to send. Please try again.",
   ariaLabel,
   className,
 }: ContactUnderlineFormProps) => {
-  const reduce = !!useReducedMotion();
-  const live = !reduce;
-  const { ease, base, slow } = useKitMotion();
-  const [active, setActive] = useState(0);
+  const formId = useId();
   const form = useSiteForm();
-  const words = title.trim().split(/\s+/);
-  const rise = (i: number) => ({ hidden: { opacity: 0, y: 24 }, shown: { opacity: 1, y: 0, transition: { duration: slow * 0.7, ease, delay: 0.1 + i * 0.06 } } });
-  const wipe = (i: number) => ({ hidden: { clipPath: "inset(0 100% 0 0)" }, shown: { clipPath: "inset(0 0% 0 0)", transition: { duration: slow, ease, delay: 0.15 + i * 0.06 } } });
+  const [active, setActive] = useState(0);
 
   return (
     <section aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
-      <div className="kit-glass mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)] p-[1.375rem] lg:p-[clamp(2rem,3.5vw,3.5rem)]">
-        <motion.h2
-          aria-label={title}
-          initial={live ? "hidden" : false}
-          whileInView="shown"
-          viewport={{ once: true, amount: 0.5 }}
-          className="flex max-w-[12em] flex-wrap gap-x-[0.25em] text-[length:var(--text-h1)]"
-        >
-          {words.map((word, i) => (
-            <div key={`${word}-${i}`} aria-hidden="true" className="overflow-hidden pb-[0.15em] -mb-[0.15em]">
-              <motion.div variants={{ hidden: { y: "110%" }, shown: { y: "0%", transition: { duration: slow, ease, delay: i * 0.04 } } }} className="whitespace-nowrap">
-                {word}
-              </motion.div>
-            </div>
-          ))}
-        </motion.h2>
+      <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-[clamp(2.5rem,5vw,5rem)] lg:grid-cols-12">
+        <div className="flex flex-col gap-4 lg:col-span-5">
+          <div className="flex items-center gap-3 font-mono text-[length:var(--text-label)] uppercase text-muted-foreground">
+            <span>07 / CONFIRMATION</span>
+            <span>•</span>
+            <span className="font-serif italic text-accent font-normal">Next Steps</span>
+          </div>
+          <JetexTitle heavy="CONFIRM GUEST ROUTE," serif="and target window" />
+          <p className="mt-4 text-[length:var(--text-body-lg)] leading-[1.45] text-muted-foreground max-w-[28rem]">
+            Could we set up a short call to confirm the guest route, filming conditions and target window? We can then align on the best capture approach before locking the production date.
+          </p>
+        </div>
 
-        <div className="grid gap-[clamp(1.5rem,3vw,3rem)] lg:grid-cols-12 lg:gap-[var(--gap)]">
-
-          <motion.form
-            onSubmit={form.onSubmit}
-            initial={live ? "hidden" : false}
-            whileInView="shown"
-            viewport={{ once: true }}
-            className="flex flex-col gap-[clamp(1.5rem,2.4vw,2rem)] lg:col-span-8"
-          >
-            {form.honeypot}
-            {fields.map((field, i) => (
-              <motion.label key={field.name} variants={rise(i)} className="group flex flex-col gap-[0.75rem]">
-                <p className="font-mono text-[length:var(--text-label)] uppercase leading-[1.2] tracking-[var(--label-tracking)]">
-                  {field.required ? `${field.label} *` : field.label}
-                </p>
-                {field.type === "textarea" ? (
-                  <textarea
-                    name={field.name}
-                    placeholder={field.placeholder}
-                    required={field.required}
-                    rows={3}
-                    className="w-full resize-none bg-transparent pb-[0.75rem] text-[length:var(--text-body-lg)] leading-[1.3] tracking-[-0.03em] text-foreground outline-none placeholder:text-foreground/90"
-                  />
-                ) : (
-                  <input
-                    name={field.name}
-                    type={field.type ?? "text"}
-                    placeholder={field.placeholder}
-                    required={field.required}
-                    className="w-full bg-transparent pb-[0.75rem] text-[length:var(--text-body-lg)] leading-[1.3] tracking-[-0.03em] text-foreground outline-none placeholder:text-foreground/90"
-                  />
-                )}
-                <motion.div variants={wipe(i)} aria-hidden="true" className="-mt-[0.75rem] h-px w-full bg-input transition-colors duration-300 group-focus-within:bg-foreground" />
-              </motion.label>
-            ))}
-
-            {services.length > 0 && (
-              <motion.fieldset
-                initial={live ? { opacity: 0, y: 24 } : false}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: slow * 0.5, ease }}
-                className="flex flex-col gap-[1rem]"
-              >
-                <legend className="mb-[1rem] text-[length:var(--text-body-lg)] leading-[1.2] tracking-[-0.03em]">{servicesLabel}</legend>
-                <div className="flex flex-wrap gap-[0.5rem]">
-                  {services.map((service, i) => (
-                    <button
-                      key={`${service}-${i}`}
-                      type="button"
-                      aria-pressed={active === i}
-                      onClick={() => setActive(i)}
-                      className={cn(
-                        "min-h-[2.75rem] whitespace-nowrap border px-[0.875rem] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] transition-colors",
-                        active === i ? "border-accent text-foreground" : "border-input text-muted-foreground hover:border-foreground hover:text-foreground",
-                      )}
-                      style={{ transitionDuration: `${base * 0.5}s` }}
-                    >
-                      {service}
-                    </button>
-                  ))}
+        <div className="lg:col-span-7">
+          <ColorBlockReveal flow direction="right" colorClassName="bg-current" delay={0.1} className="rounded-[var(--radius-card)]" contentClassName="kit-card p-[clamp(1.5rem,3vw,2.5rem)] border border-border">
+            <form onSubmit={form.onSubmit} className="flex flex-col gap-[clamp(1.25rem,2vw,1.75rem)]">
+              {form.honeypot}
+              {fields.map((field) => (
+                <div key={field.name} className="flex flex-col gap-2">
+                  <label htmlFor={`${formId}-${field.name}`} className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+                    {field.required ? `${field.label} *` : field.label}
+                  </label>
+                  {field.type === "textarea" ? (
+                    <textarea
+                      id={`${formId}-${field.name}`}
+                      name={field.name}
+                      placeholder={field.placeholder}
+                      required={field.required}
+                      rows={3}
+                      className="w-full resize-none border-b border-border bg-transparent pb-2 text-[length:var(--text-body-lg)] text-foreground outline-none transition-colors duration-300 focus:border-foreground placeholder:text-muted-foreground/60"
+                    />
+                  ) : (
+                    <input
+                      id={`${formId}-${field.name}`}
+                      name={field.name}
+                      type={field.type ?? "text"}
+                      placeholder={field.placeholder}
+                      required={field.required}
+                      className="w-full border-b border-border bg-transparent pb-2 text-[length:var(--text-body-lg)] text-foreground outline-none transition-colors duration-300 focus:border-foreground placeholder:text-muted-foreground/60"
+                    />
+                  )}
                 </div>
-                <input type="hidden" name="service" value={services[active] ?? ""} />
-              </motion.fieldset>
-            )}
+              ))}
 
-            {button && (
-              <motion.div
-                initial={live ? { opacity: 0, y: 24 } : false}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: slow * 0.5, ease }}
-                className="pt-[0.5rem]"
-              >
-                <button type="submit" disabled={form.sent || form.sending} aria-live="polite" className="btn-primary w-full lg:w-auto lg:min-w-[15rem]">
-                  <p className="btn-label">{form.sent ? successText : form.sending ? sendingText : form.failed ? errorText : button.text}</p>
+              {services.length > 0 && (
+                <fieldset className="flex flex-col gap-3 pt-2">
+                  <legend className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+                    {servicesLabel}
+                  </legend>
+                  <div className="flex flex-wrap gap-2">
+                    {services.map((service, i) => (
+                      <button
+                        key={`${service}-${i}`}
+                        type="button"
+                        aria-pressed={active === i}
+                        onClick={() => setActive(i)}
+                        className={cn(
+                          "min-h-[2.5rem] whitespace-nowrap rounded-[var(--radius-button)] border px-4 font-mono text-xs uppercase tracking-wider transition-colors duration-300",
+                          active === i
+                            ? "border-accent bg-accent/15 text-accent font-semibold"
+                            : "border-border text-muted-foreground hover:border-foreground hover:text-foreground",
+                        )}
+                      >
+                        {service}
+                      </button>
+                    ))}
+                  </div>
+                  <input type="hidden" name="service" value={services[active] ?? ""} />
+                </fieldset>
+              )}
+
+              <div className="pt-4 flex flex-col gap-3">
+                <button type="submit" disabled={form.sent || form.sending} aria-live="polite" className="btn-primary min-h-[3.25rem] w-full lg:w-auto">
+                  <span className="btn-label">{form.sent ? successText : form.sending ? sendingText : form.failed ? errorText : button.text}</span>
                 </button>
-              </motion.div>
-            )}
-          </motion.form>
+                {form.sent && (
+                  <p role="status" className="font-mono text-xs text-accent">
+                    {successText}
+                  </p>
+                )}
+              </div>
+            </form>
+          </ColorBlockReveal>
         </div>
       </div>
     </section>

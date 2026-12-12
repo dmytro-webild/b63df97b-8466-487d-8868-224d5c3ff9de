@@ -2,7 +2,8 @@ import { useId, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { useKitMotion } from "@/components/kit/kitMotion";
+import JetexTitle from "@/components/kit/JetexTitle";
+import ColorBlockReveal from "@/components/animation/ColorBlockReveal";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -16,116 +17,98 @@ type FaqHairlineIndexProps = {
   className?: string;
 };
 
+const EASE: [number, number, number, number] = [0.65, 0.05, 0, 1];
+
+const DEFAULT_ITEMS: Question[] = [
+  {
+    title: "FAA Part 107 certification and airspace authorization?",
+    description: "All commercial drone work is planned and executed with a Part 107-certified pilot. Before production, we confirm pilot certificate currency, property permission, and any required airspace authorizations. No flights over guests or moving vehicles."
+  },
+  {
+    title: "How will dealership operations be protected?",
+    description: "We schedule an estimated 5–6 hour low-traffic window to minimize disruption to staff and visiting clients, maintaining controlled camera movement at all times."
+  },
+  {
+    title: "What is the delivery timeline for final deliverables?",
+    description: "For Option 1 (Capture Only), native-resolution original footage is handed off within 2–3 business days. For Option 2 (Capture + Editing), the first cut master is delivered within 7–10 business days."
+  },
+  {
+    title: "How are subtle wayfinding labels styled?",
+    description: "Wayfinding labels appear briefly only at key decision points ('Guest Parking', 'Service', 'Coffee', 'Sales') using clean, minimalist typography that keeps the visual focus entirely on the vehicles and facility."
+  },
+  {
+    title: "What is included in the two revision rounds?",
+    description: "Option 2 includes two consolidated rounds of client feedback to refine pacing, color correction, stabilization, and instrumental music placement before final master delivery."
+  }
+];
+
 const FaqHairlineIndex = ({
-  tag = "10 / Questions",
-  title = "Before we start.",
-  items = [
-    { title: "How long does a project take?", description: "A brand identity takes six to eight weeks. A website takes eight to twelve, depending on how many pages and how much custom motion it needs." },
-    { title: "Do you work with early stage teams?", description: "Yes. Some of our best work started before the company had a name. We scale the scope to the stage you are at." },
-    { title: "Who will we work with day to day?", description: "A small senior team: one strategist, one designer and one developer, with a single lead who owns the timeline." },
-    { title: "Can we edit the website ourselves?", description: "Every site ships on a CMS your team can use without us, with a short handover session and written notes." },
-    { title: "Do you work outside Copenhagen?", description: "Most of our clients are elsewhere in Europe and the US. We work remotely and meet in person for the kickoff when it helps." },
-  ],
+  tag = "06 / LOGISTICS FAQ",
+  title = "Dealership production FAQs",
+  items = DEFAULT_ITEMS,
   ariaLabel,
   className,
 }: FaqHairlineIndexProps) => {
   const [open, setOpen] = useState<number | null>(0);
   const reduce = useReducedMotion();
-  const { ease, base, slow } = useKitMotion();
   const id = useId();
-  const typing = (tag?.length ?? 0) * 0.02;
-  const words = title.split(" ");
 
   return (
-    <section
-      aria-label={ariaLabel ?? title}
-      className={cn("relative py-[var(--section-space)] text-foreground", className)}
-    >
-      <div className="kit-glass mx-auto grid w-[var(--container)] gap-[clamp(1.5rem,3vw,3rem)] p-[1.375rem] lg:grid-cols-12 lg:gap-[var(--gap)] lg:p-[clamp(2rem,3.5vw,3.5rem)]">
-        <div className="flex flex-col lg:col-span-5">
+    <section aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
+      <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-[clamp(2.5rem,5vw,4rem)] lg:grid-cols-[5fr_7fr]">
+        <div className="flex flex-col items-start gap-[clamp(1rem,1.6vw,1.5rem)] lg:sticky lg:top-[clamp(6rem,12vh,8rem)] lg:self-start">
           {tag && (
-            <div className="flex flex-wrap items-center gap-x-[14px] gap-y-1 font-mono text-[length:var(--text-label)] uppercase leading-[1.5] tracking-[var(--label-tracking)]">
-              {tag && (
-                <motion.p
-                  initial={reduce ? false : { clipPath: "inset(0 100% 0 0)" }}
-                  whileInView={{ clipPath: "inset(0 0% 0 0)" }}
-                  viewport={{ once: true }}
-                  transition={{ duration: typing, ease: "linear" }}
-                  className="whitespace-nowrap"
-                >
-                  {tag}
-                </motion.p>
-              )}
-            </div>
+            <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground font-semibold">
+              {tag}
+            </span>
           )}
-          <motion.h2
-            aria-label={title}
-            initial={reduce ? false : "hidden"}
-            whileInView="show"
-            viewport={{ once: true }}
-            transition={{ staggerChildren: 0.04, delayChildren: 0.15 }}
-            className="mt-7 max-w-[10em] text-[length:var(--text-h2)] leading-[1.05] lg:mt-10"
-          >
-            {words.map((word, index) => (
-              <div key={index} aria-hidden="true" className={cn("-mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-top", index < words.length - 1 && "mr-[0.25em]")}>
-                <motion.div variants={{ hidden: { y: "110%" }, show: { y: "0%" } }} transition={{ duration: slow, ease }} className="inline-block">
-                  {word}
-                </motion.div>
-              </div>
-            ))}
-          </motion.h2>
+          <JetexTitle heavy="DEALERSHIP PRODUCTION," serif="faqs" />
+          <p className="max-w-[24rem] text-[length:var(--text-body-lg)] leading-[1.4] text-muted-foreground">
+            Clear guidelines on flight authorization, dealership safety, revision rounds, and turnaround times.
+          </p>
         </div>
-        <ul className="self-start border-t border-foreground/15 lg:col-span-7">
-          {items.map((item, index) => {
-            const isOpen = open === index;
-            return (
-              <li key={index} className="border-b border-foreground/15">
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  aria-controls={`${id}-${index}`}
-                  onClick={() => setOpen(isOpen ? null : index)}
-                  className="grid w-full grid-cols-[2.5rem_1fr_auto] items-baseline gap-x-[clamp(0.5rem,1.4vw,1.25rem)] py-[clamp(1.1rem,1.8vw,1.6rem)] text-left outline-none focus-visible:ring-2 focus-visible:ring-ring/40 lg:grid-cols-[4rem_1fr_auto]"
-                >
-                  <p className="font-mono text-[length:var(--text-label)] leading-[1.5] text-muted-foreground">{String(index + 1).padStart(2, "0")}</p>
-                  <h3 className="min-w-0 text-balance text-[length:var(--text-h3)] leading-[1.1] tracking-[-0.03em] [overflow-wrap:anywhere]">{item.title}</h3>
-                  <svg aria-hidden="true" viewBox="0 0 16 16" className="size-[clamp(0.875rem,1.2vw,1.125rem)] shrink-0 self-center" fill="none" stroke="currentColor" strokeWidth="1">
-                    <path d="M1 8h14" />
-                    <path d="M8 1v14" className={cn("origin-center transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)]", isOpen && "scale-y-0")} />
-                  </svg>
-                </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      id={`${id}-${index}`}
-                      initial={reduce ? false : { height: 0 }}
-                      animate={{ height: "auto" }}
-                      exit={reduce ? undefined : { height: 0 }}
-                      transition={{ duration: base, ease }}
-                      className="overflow-hidden"
-                    >
+        <ColorBlockReveal flow direction="right" colorClassName="bg-current" className="self-start rounded-[var(--radius-card)]" contentClassName="kit-card">
+          <ul className="px-[clamp(1.25rem,2.5vw,2.25rem)]">
+            {items.map((item, index) => {
+              const isOpen = open === index;
+              return (
+                <li key={index} className="border-b border-border last:border-b-0">
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={`${id}-${index}`}
+                    onClick={() => setOpen(isOpen ? null : index)}
+                    className="flex w-full items-center justify-between gap-[var(--gap)] py-[clamp(1.25rem,2.2vw,1.75rem)] text-left group"
+                  >
+                    <h3 className="text-[length:var(--text-h3)] font-sans font-extrabold uppercase tracking-tight [overflow-wrap:anywhere] transition-colors group-hover:text-accent">
+                      {item.title}
+                    </h3>
+                    <div aria-hidden className={cn("relative grid size-10 shrink-0 place-items-center rounded-[var(--radius-button)] border border-border transition-transform duration-[0.6s] ease-[cubic-bezier(0.65,0.05,0,1)]", isOpen && "rotate-45")}>
+                      <div className="absolute h-px w-3.5 bg-current" />
+                      <div className="absolute h-3.5 w-px bg-current" />
+                    </div>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
                       <motion.div
-                        initial={reduce ? false : { clipPath: "inset(0 0 100% 0)" }}
-                        animate={{ clipPath: "inset(0 0 0% 0)" }}
-                        transition={{ duration: base, ease }}
-                        className="pb-[clamp(1.1rem,1.8vw,1.6rem)] pl-[calc(2.5rem+clamp(0.5rem,1.4vw,1.25rem))] pr-[clamp(2rem,4vw,3rem)] lg:pl-[calc(4rem+clamp(0.5rem,1.4vw,1.25rem))]"
+                        id={`${id}-${index}`}
+                        initial={reduce ? false : { height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                        transition={{ duration: reduce ? 0 : 0.6, ease: EASE }}
+                        className="overflow-hidden"
                       >
-                        <motion.p
-                          initial={reduce ? false : { y: 16, opacity: 0 }}
-                          animate={{ y: 0, opacity: 1 }}
-                          transition={{ duration: base, ease, delay: 0.1 }}
-                          className="max-w-[34em] text-[length:var(--text-body)] leading-[1.5] text-muted-foreground"
-                        >
+                        <p className="max-w-[40rem] pb-[clamp(1.25rem,2.2vw,1.75rem)] pr-12 text-[length:var(--text-body-lg)] font-light leading-[1.5] text-muted-foreground">
                           {item.description}
-                        </motion.p>
+                        </p>
                       </motion.div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </li>
-            );
-          })}
-        </ul>
+                    )}
+                  </AnimatePresence>
+                </li>
+              );
+            })}
+          </ul>
+        </ColorBlockReveal>
       </div>
     </section>
   );

@@ -1,7 +1,9 @@
 import HeroShapeSplit from "@/components/sections/hero/HeroShapeSplit";
 import AboutStatementBand from "@/components/sections/about/AboutStatementBand";
-import ServicesGhostList from "@/components/sections/features/ServicesGhostList";
-import MetricsPhotoGrow from "@/components/sections/metrics/MetricsPhotoGrow";
+import GuestRouteSection from "@/components/sections/route/GuestRouteSection";
+import ProductionPlanGrid from "@/components/sections/plan/ProductionPlanGrid";
+import InvestmentOptionsCards from "@/components/sections/pricing/InvestmentOptionsCards";
+import PortfolioShowcase from "@/components/sections/portfolio/PortfolioShowcase";
 import TestimonialPortraitQuote from "@/components/sections/testimonial/TestimonialPortraitQuote";
 import FaqHairlineIndex from "@/components/sections/faq/FaqHairlineIndex";
 import ContactUnderlineForm from "@/components/sections/contact/ContactUnderlineForm";
@@ -12,7 +14,8 @@ export default function HomePage() {
   return (
     <>
       <ModelStage
-        shape="arcs"
+        src="https://storage.googleapis.com/webild/default/models/sports-car/model.fd149a09dc4d.glb"
+        scale={3.7}
         fixed={{
           sm: {
             y: 0.8,
@@ -32,133 +35,93 @@ export default function HomePage() {
       />
 
       <LoaderWordmarkHandoff
-        brand="Rev Productions"
+        brand="REV PRODUCTIONS × PORSCHE"
       />
 
       <div id="hero" data-webild-section="HeroShapeSplit" data-webild-section-id="HeroShapeSplit-1" data-section="hero" className="relative z-[45]">
         <HeroShapeSplit
-          tag="00 / Proposal"
-          title="Precision motion at the speed of Porsche"
-          description="Rev Productions captures dynamic automotive cinematic motion with custom high-speed FPV drones."
+          tag="PORSCHE SAN DIEGO · PROJECT PROPOSAL"
+          title="A guided welcome through Porsche San Diego"
+          description="A smooth, cinematic route that helps guests understand the dealership before they arrive, while making every touchpoint feel considered."
           primaryButton={{
-            text: "Review proposal",
-            href: "#contact"
+            text: "Review options",
+            href: "#options"
           }}
           secondaryButton={{
-            text: "Explore services",
-            href: "#services"
+            text: "The Guest Route",
+            href: "#route"
           }}
-          scrollLabel="Scroll to discover"
+          scrollLabel="Scroll to discover proposal"
           introDelay={1.7}
         />
       </div>
 
       <div id="about" data-webild-section="AboutStatementBand" data-webild-section-id="AboutStatementBand-1" data-section="about" className="relative z-[45]">
         <AboutStatementBand
-          tag="01 / Performance"
-          title="We match Porsche vehicle dynamics with high-velocity aerial tracking past 90 mph without compromise."
-          description="Rev Productions deploys custom FPV drone platforms engineered for low latency, 10-bit RAW capture, and precise dynamic alignment with Porsche performance models."
+          tag="01 / EXPERIENCE"
+          title="Sophisticated luxury multiplied by exceptional performance."
+          description="REV brings the Porsche experience into motion, pairing Porsche’s performance and precision with a warm, easy-to-follow guest journey."
           button={{
-            text: "See capabilities",
-            href: "#services"
+            text: "Explore production plan",
+            href: "#plan"
           }}
-          visionTag="02 / Execution"
+          visionTag="02 / PROPOSAL OBJECTIVE"
           items={[
             {
-              title: "SPEED"
+              title: "30–60 SEC FILM"
             },
             {
-              title: "PRECISION"
+              title: "FPV & STABILIZED"
             },
             {
-              title: "LATENCY"
+              title: "SUBTLE WAYFINDING"
             }
           ]}
-          line="✦ Engineered for Porsche speed."
+          line="✦ Prepared December 10, 2026 · Draft for Ismail's Review"
         />
       </div>
 
-      <div id="services" data-webild-section="ServicesGhostList" data-webild-section-id="ServicesGhostList-1" data-section="services" className="relative z-[45]">
-        <ServicesGhostList
-          tag="Capabilities"
-          items={[
-            {
-              title: "FPV Cinematography",
-              description: "Custom quadcopters carrying cinema glass for high-speed proximity tracking."
-            },
-            {
-              title: "Chase Vehicles",
-              description: "Gyro-stabilized arm systems mounted to pursuit vehicles for ground transitions."
-            },
-            {
-              title: "Color & Mastering",
-              description: "DaVinci color management pipelines calibrated for digital and broadcast deliverables.",
-              button: {
-                text: "Schedule shoot",
-                href: "#contact"
-              }
-            }
-          ]}
-          description="Tailored aerial and ground production for luxury automotive reveals."
-        />
+      <div id="route" data-webild-section="GuestRouteSection" data-webild-section-id="GuestRouteSection-1" data-section="route" className="relative z-[45]">
+        <GuestRouteSection />
       </div>
 
-      <div id="metrics" data-webild-section="MetricsPhotoGrow" data-webild-section-id="MetricsPhotoGrow-1" data-section="metrics" className="relative z-[45]">
-        <MetricsPhotoGrow
-          tag="04 / SPECIFICATIONS"
-          title="Engineered for zero downtime"
-          imageSrc="https://img.b2bpic.net/free-photo/abstract-metallic-background-with-reflective-gradient_84443-86996.jpg"
-          imageAlt="abstract metallic reflective background"
-          items={[
-            {
-              value: 95,
-              suffix: "mph",
-              label: "Top tracking speed"
-            },
-            {
-              value: 10,
-              suffix: "bit",
-              label: "RAW video stream"
-            },
-            {
-              value: 15,
-              suffix: "ms",
-              label: "FPV feed latency"
-            },
-            {
-              value: 100,
-              suffix: "%",
-              label: "Director feed sync"
-            }
-          ]}
-        />
+      <div id="plan" data-webild-section="ProductionPlanGrid" data-webild-section-id="ProductionPlanGrid-1" data-section="plan" className="relative z-[45]">
+        <ProductionPlanGrid />
+      </div>
+
+      <div id="options" data-webild-section="InvestmentOptionsCards" data-webild-section-id="InvestmentOptionsCards-1" data-section="options" className="relative z-[45]">
+        <InvestmentOptionsCards />
+      </div>
+
+      <div id="portfolio" data-webild-section="PortfolioShowcase" data-webild-section-id="PortfolioShowcase-1" data-section="portfolio" className="relative z-[45]">
+        <PortfolioShowcase />
       </div>
 
       <div id="testimonial" data-webild-section="TestimonialPortraitQuote" data-webild-section-id="TestimonialPortraitQuote-1" data-section="testimonial" className="relative z-[45]">
         <TestimonialPortraitQuote
-          label="Endorsements"
-          title="Feedback from creative directors"
+          label="05 / Client Endorsements"
+          title="Trusted by luxury visual directors"
           items={[
             {
-              quote: "Rev Productions delivered insane FPV drone tracking shots for our automotive shoot. The 10-bit RAW footage and precision framing at high speeds were unmatched.",
+              quote: "REV Productions delivered insane FPV drone tracking shots for our automotive shoot. The 10-bit RAW footage and precision framing at high speeds were unmatched.",
               name: "Jordan Hayes",
               role: "Executive Producer, Coastal Media",
               imageSrc: "https://img.b2bpic.net/free-photo/young-attractive-student-is-carrying-special-lamp-while-posing-photographer_613910-12972.jpg",
-              imageAlt: "Young attractive student is carrying special lamp while posing for photographer."
+              imageAlt: "Portrait of Executive Producer Jordan Hayes"
             },
             {
-              quote: "Working with Rev Productions on high-velocity commercial sets gives us complete confidence. Their zero-downtime workflow and real-time FPV feed made live monitoring seamless.",
+              quote: "Working with REV Productions on high-velocity luxury sets gives us complete confidence. Their zero-downtime workflow and real-time FPV feed made live monitoring seamless.",
               name: "Olivia Henderson",
               role: "Creative Director, Apex Visuals",
               imageSrc: "https://img.b2bpic.net/free-photo/smiling-woman-using-digital-tablet-home-office_329181-4278.jpg",
-              imageAlt: "Smiling woman using digital tablet in home office \n"
+              imageAlt: "Portrait of Creative Director Olivia Henderson"
             },
             {
-              quote: "Their customized heavy-lift drones captured aggressive vehicle dynamics flawlessly. Rev Productions brings true high-performance cinematic motion to luxury commercial sets.",
+              quote: "Their customized heavy-lift micro drones captured smooth interior dealership dynamics flawlessly. REV brings true high-performance cinematic motion to luxury commercial sets.",
               name: "Kevin Ramirez",
               role: "Commercial Director, Pacific Motion",
               imageSrc: "https://img.b2bpic.net/free-photo/confident-african-american-businessman-brown-classic-jacket-isolated-dark-background_613910-6622.jpg",
-              imageAlt: "Confident African-American businessman in a brown classic jacket. Isolated on a dark background."
+              imageAlt: "Portrait of Commercial Director Kevin Ramirez"
             }
           ]}
         />
@@ -166,28 +129,28 @@ export default function HomePage() {
 
       <div id="faq" data-webild-section="FaqHairlineIndex" data-webild-section-id="FaqHairlineIndex-1" data-section="faq" className="relative z-[45]">
         <FaqHairlineIndex
-          tag="06 / LOGISTICS"
-          title="Production logistics"
+          tag="06 / LOGISTICS FAQ"
+          title="Dealership production FAQs"
           items={[
             {
-              title: "Restricted flight zones?",
-              description: "We hold FAA Part 107 waivers, zero-altitude authorizations, and carry $5M aviation liability coverage for urban and closed-road shoots."
+              title: "FAA Part 107 certification and airspace authorization?",
+              description: "All commercial drone work is planned and executed with a Part 107-certified pilot. Before production, we confirm pilot certificate currency, property permission, and any required airspace authorizations. No flights over guests or moving vehicles."
             },
             {
-              title: "What is the turn timeline?",
-              description: "Raw footage is offloaded and verified on set. Select color-graded cuts are delivered within 48 hours of wrap."
+              title: "How will dealership operations be protected?",
+              description: "We schedule an estimated 5–6 hour low-traffic window to minimize disruption to staff and visiting clients, maintaining controlled camera movement at all times."
             },
             {
-              title: "Ground and aerial motion?",
-              description: "We coordinate ground cinema rigs and FPV air teams using a single director feed for matched lighting and color grading."
+              title: "What is the delivery timeline for final deliverables?",
+              description: "For Option 1 (Capture Only), native-resolution original footage is handed off within 2–3 business days. For Option 2 (Capture + Editing), the first cut master is delivered within 7–10 business days."
             },
             {
-              title: "Live director feed latency?",
-              description: "Our high-definition wireless monitoring system maintains sub-15ms FPV feed latency for real-time directorial oversight."
+              title: "How are subtle wayfinding labels styled?",
+              description: "Wayfinding labels appear briefly only at key decision points ('Guest Parking', 'Service', 'Coffee', 'Sales') using clean, minimalist typography that keeps the visual focus entirely on the vehicles and facility."
             },
             {
-              title: "High-speed vehicle tracking?",
-              description: "Custom heavy-lift FPV drones track dynamic cornering and straight-line acceleration up to 95 mph while recording 10-bit RAW video stream."
+              title: "What is included in the two revision rounds?",
+              description: "Option 2 includes two consolidated rounds of client feedback to refine pacing, color correction, stabilization, and instrumental music placement before final master delivery."
             }
           ]}
         />
@@ -195,46 +158,46 @@ export default function HomePage() {
 
       <div id="contact" data-webild-section="ContactUnderlineForm" data-webild-section-id="ContactUnderlineForm-1" data-section="contact" className="relative z-[45]">
         <ContactUnderlineForm
-          title="Initiate Porsche Shoot"
+          title="Confirm Guest Route & Target Window"
           fields={[
             {
               name: "name",
-              label: "Producer Name",
-              placeholder: "Your name and title",
+              label: "Dealership Representative",
+              placeholder: "Your name and role",
               required: true
             },
             {
               name: "email",
               label: "Email Address",
               type: "email",
-              placeholder: "hello@revproductions.com",
+              placeholder: "",
               required: true
             },
             {
-              name: "dates",
-              label: "Target Dates",
-              placeholder: "Preferred production dates or track windows"
+              name: "target_window",
+              label: "Preferred Filming Window",
+              placeholder: "e.g. Late Dec 2026 / Early Jan 2027"
             },
             {
-              name: "message",
-              label: "Shot List Notes",
+              name: "notes",
+              label: "Production & Facility Notes",
               type: "textarea",
-              placeholder: "Share location scouter notes or specific requests",
+              placeholder: "Confirm guest route preference or specific facility access notes...",
               required: true
             }
           ]}
-          servicesLabel="Production Focus"
+          servicesLabel="Select Investment Option"
           services={[
-            "FPV Pursuit",
-            "High-Speed Cinema",
-            "Track Production",
-            "Location Scouting"
+            "Option 2: Capture + Editing ($4,900)",
+            "Option 1: Video Capture Only ($2,700)",
+            "Schedule Alignment Call",
+            "Custom Scope Request"
           ]}
           button={{
-            text: "Email Production"
+            text: "Schedule Call & Confirm Window"
           }}
-          successText="Sent. Our team will review availability."
-          sendingText="Sending proposal inquiry..."
+          successText="Proposal response received. We will align on dates shortly."
+          sendingText="Submitting proposal response..."
           errorText="Failed to send. Please try again."
         />
       </div>
