@@ -45,7 +45,7 @@ export default function PortfolioShowcase() {
               contentClassName="relative aspect-video w-full overflow-hidden rounded-[var(--radius-image)] border border-border bg-card shadow-2xl h-full min-h-[18rem]"
             >
               <Media
-                src="video://porsche dealership fpv drone guest tour"
+                src="https://videos.pexels.com/video-files/17603981/17603981-hd_1280_720_24fps.mp4"
                 alt="REV Productions FPV Drone Flythrough & Luxury Property Video"
                 className="size-full object-cover"
               />
