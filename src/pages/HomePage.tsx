@@ -106,21 +106,21 @@ export default function HomePage() {
               quote: "REV Productions delivered insane FPV drone tracking shots for our automotive shoot. The 10-bit RAW footage and precision framing at high speeds were unmatched.",
               name: "Jordan Hayes",
               role: "Executive Producer, Coastal Media",
-              imageSrc: "https://img.b2bpic.net/free-photo/young-attractive-student-is-carrying-special-lamp-while-posing-photographer_613910-12972.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/young-attractive-student-is-carrying-special-lamp-while-posing-photographer_613910-12972.jpg?_wi=2",
               imageAlt: "Portrait of Executive Producer Jordan Hayes"
             },
             {
               quote: "Working with REV Productions on high-velocity luxury sets gives us complete confidence. Their zero-downtime workflow and real-time FPV feed made live monitoring seamless.",
               name: "Olivia Henderson",
               role: "Creative Director, Apex Visuals",
-              imageSrc: "https://img.b2bpic.net/free-photo/smiling-woman-using-digital-tablet-home-office_329181-4278.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/smiling-woman-using-digital-tablet-home-office_329181-4278.jpg?_wi=2",
               imageAlt: "Portrait of Creative Director Olivia Henderson"
             },
             {
               quote: "Their customized heavy-lift micro drones captured smooth interior dealership dynamics flawlessly. REV brings true high-performance cinematic motion to luxury commercial sets.",
               name: "Kevin Ramirez",
               role: "Commercial Director, Pacific Motion",
-              imageSrc: "https://img.b2bpic.net/free-photo/confident-african-american-businessman-brown-classic-jacket-isolated-dark-background_613910-6622.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/confident-african-american-businessman-brown-classic-jacket-isolated-dark-background_613910-6622.jpg?_wi=2",
               imageAlt: "Portrait of Commercial Director Kevin Ramirez"
             }
           ]}
