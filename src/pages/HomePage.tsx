@@ -35,14 +35,14 @@ export default function HomePage() {
       />
 
       <LoaderWordmarkHandoff
-        brand="REV PRODUCTIONS × PORSCHE"
+        brand="REV PRODUCTIONS × EPIC DRONE TOURS × PORSCHE"
       />
 
       <div id="hero" data-webild-section="HeroShapeSplit" data-webild-section-id="HeroShapeSplit-1" data-section="hero" className="relative z-[45]">
         <HeroShapeSplit
-          tag="PORSCHE SAN DIEGO · PROJECT PROPOSAL"
+          tag="PORSCHE SAN DIEGO · REV PRODUCTIONS × EPIC DRONE TOURS"
           title="A guided welcome through Porsche San Diego"
-          description="A smooth, cinematic route that helps guests understand the dealership before they arrive, while making every touchpoint feel considered."
+          description="A joint production by REV Productions and Epic Drone Tours creating a continuous, cinematic FPV flight through Porsche San Diego's facility."
           primaryButton={{
             text: "Review options",
             href: "#options"
@@ -58,9 +58,9 @@ export default function HomePage() {
 
       <div id="about" data-webild-section="AboutStatementBand" data-webild-section-id="AboutStatementBand-1" data-section="about" className="relative z-[45]">
         <AboutStatementBand
-          tag="01 / EXPERIENCE"
+          tag="01 / COLLABORATION & EXPERIENCE"
           title="Sophisticated luxury multiplied by exceptional performance."
-          description="REV brings the Porsche experience into motion, pairing Porsche’s performance and precision with a warm, easy-to-follow guest journey."
+          description="REV Productions and Epic Drone Tours join forces to bring the Porsche experience into motion, pairing Porsche’s performance and precision with a warm, easy-to-follow guest journey."
           button={{
             text: "Explore production plan",
             href: "#plan"
@@ -71,13 +71,13 @@ export default function HomePage() {
               title: "30–60 SEC FILM"
             },
             {
-              title: "FPV & STABILIZED"
+              title: "REV × EPIC DRONE"
             },
             {
               title: "SUBTLE WAYFINDING"
             }
           ]}
-          line="✦ Prepared December 10, 2026 · Draft for Ismail's Review"
+          line="✦ Joint Proposal Prepared December 10, 2026 · REV Productions × Epic Drone Tours for Ismail's Review"
         />
       </div>
 
@@ -103,21 +103,21 @@ export default function HomePage() {
           title="Trusted by luxury visual directors"
           items={[
             {
-              quote: "REV Productions delivered insane FPV drone tracking shots for our automotive shoot. The 10-bit RAW footage and precision framing at high speeds were unmatched.",
+              quote: "REV Productions and Epic Drone Tours delivered insane FPV drone tracking shots for our automotive shoot. The 10-bit RAW footage and precision framing at high speeds were unmatched.",
               name: "Jordan Hayes",
               role: "Executive Producer, Coastal Media",
               imageSrc: "https://img.b2bpic.net/free-photo/young-attractive-student-is-carrying-special-lamp-while-posing-photographer_613910-12972.jpg?_wi=2",
               imageAlt: "Portrait of Executive Producer Jordan Hayes"
             },
             {
-              quote: "Working with REV Productions on high-velocity luxury sets gives us complete confidence. Their zero-downtime workflow and real-time FPV feed made live monitoring seamless.",
+              quote: "Working with the REV x Epic Drone Tours team on high-velocity luxury sets gives us complete confidence. Their zero-downtime workflow and real-time FPV feed made live monitoring seamless.",
               name: "Olivia Henderson",
               role: "Creative Director, Apex Visuals",
               imageSrc: "https://img.b2bpic.net/free-photo/smiling-woman-using-digital-tablet-home-office_329181-4278.jpg?_wi=2",
               imageAlt: "Portrait of Creative Director Olivia Henderson"
             },
             {
-              quote: "Their customized heavy-lift micro drones captured smooth interior dealership dynamics flawlessly. REV brings true high-performance cinematic motion to luxury commercial sets.",
+              quote: "Their customized heavy-lift micro drones captured smooth interior dealership dynamics flawlessly. REV and Epic Drone Tours bring true high-performance cinematic motion to luxury commercial sets.",
               name: "Kevin Ramirez",
               role: "Commercial Director, Pacific Motion",
               imageSrc: "https://img.b2bpic.net/free-photo/confident-african-american-businessman-brown-classic-jacket-isolated-dark-background_613910-6622.jpg?_wi=2",
@@ -134,7 +134,7 @@ export default function HomePage() {
           items={[
             {
               title: "FAA Part 107 certification and airspace authorization?",
-              description: "All commercial drone work is planned and executed with a Part 107-certified pilot. Before production, we confirm pilot certificate currency, property permission, and any required airspace authorizations. No flights over guests or moving vehicles."
+              description: "All commercial drone work is planned and executed with Part 107-certified pilots from REV Productions and Epic Drone Tours. Before production, we confirm pilot certificate currency, property permission, and local San Diego airspace authorizations. No flights over guests or moving vehicles."
             },
             {
               title: "How will dealership operations be protected?",
@@ -146,7 +146,7 @@ export default function HomePage() {
             },
             {
               title: "How are subtle wayfinding labels styled?",
-              description: "Wayfinding labels appear briefly only at key decision points ('Guest Parking', 'Service', 'Coffee', 'Sales') using clean, minimalist typography that keeps the visual focus entirely on the vehicles and facility."
+              description: "Wayfinding labels appear briefly only at key decision points ('Guest Parking', 'Service', 'Coffee', 'Sales') using clean, minimalist typography matching official Porsche aesthetic guidelines."
             },
             {
               title: "What is included in the two revision rounds?",
@@ -186,10 +186,11 @@ export default function HomePage() {
               required: true
             }
           ]}
-          servicesLabel="Select Investment Option"
+          servicesLabel="Select Proposal Version / Scope"
           services={[
             "Option 2: Capture + Editing ($6,000)",
             "Option 1: Video Capture Only ($3,000)",
+            "Deliverables-Only Scope (No Price Points Displayed)",
             "Schedule Alignment Call",
             "Custom Scope Request"
           ]}

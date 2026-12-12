@@ -2,7 +2,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import JetexTitle from "@/components/kit/JetexTitle";
 import ContourLinesBackground from "@/components/backgrounds/ContourLinesBackground";
-import PorscheLogo from "@/components/ui/PorscheLogo";
+import CoBrandedLogos from "@/components/ui/CoBrandedLogos";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -44,8 +44,8 @@ export default function FooterWordmarkLanding({
         </div>
         <div className="relative overflow-hidden py-[clamp(3.5rem,7vw,5.5rem)] text-foreground">
           <div className="relative mx-auto flex w-[var(--container)] flex-col items-center">
-            <div className="mb-4">
-              <PorscheLogo variant="combined" size="lg" />
+            <div className="mb-6">
+              <CoBrandedLogos variant="footer" size="md" />
             </div>
             <JetexTitle heavy={heavy} serif={serif} align="center" className="text-[length:var(--text-display)]" />
 
