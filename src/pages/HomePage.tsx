@@ -2,7 +2,6 @@ import HeroShapeSplit from "@/components/sections/hero/HeroShapeSplit";
 import AboutStatementBand from "@/components/sections/about/AboutStatementBand";
 import GuestRouteSection from "@/components/sections/route/GuestRouteSection";
 import ProductionPlanGrid from "@/components/sections/plan/ProductionPlanGrid";
-import InvestmentOptionsCards from "@/components/sections/pricing/InvestmentOptionsCards";
 import PortfolioShowcase from "@/components/sections/portfolio/PortfolioShowcase";
 import FaqHairlineIndex from "@/components/sections/faq/FaqHairlineIndex";
 import ContactUnderlineForm from "@/components/sections/contact/ContactUnderlineForm";
@@ -43,12 +42,12 @@ export default function HomePage() {
           title="A guided welcome through Porsche San Diego"
           description="A joint production by REV Productions and Epic Drone Tours creating a continuous, cinematic FPV flight through Porsche San Diego's facility."
           primaryButton={{
-            text: "Review options",
-            href: "#options"
-          }}
-          secondaryButton={{
             text: "The Guest Route",
             href: "#route"
+          }}
+          secondaryButton={{
+            text: "Production Plan",
+            href: "#plan"
           }}
           scrollLabel="Scroll to discover proposal"
           introDelay={1.7}
@@ -86,10 +85,6 @@ export default function HomePage() {
 
       <div id="plan" data-webild-section="ProductionPlanGrid" data-webild-section-id="ProductionPlanGrid-1" data-section="plan" className="relative z-[45]">
         <ProductionPlanGrid />
-      </div>
-
-      <div id="options" data-webild-section="InvestmentOptionsCards" data-webild-section-id="InvestmentOptionsCards-1" data-section="options" className="relative z-[45]">
-        <InvestmentOptionsCards />
       </div>
 
       <div id="portfolio" data-webild-section="PortfolioShowcase" data-webild-section-id="PortfolioShowcase-1" data-section="portfolio" className="relative z-[45]">

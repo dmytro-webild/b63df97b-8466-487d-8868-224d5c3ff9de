@@ -30,7 +30,6 @@ const DEFAULT_ITEMS: NavItem[] = [
   { name: "Overview", href: "#about" },
   { name: "Guest Route", href: "#route" },
   { name: "Production Plan", href: "#plan" },
-  { name: "Investment Options", href: "#options" },
   { name: "Portfolio", href: "#portfolio" },
   { name: "Confirm Call", href: "#contact" },
 ];
