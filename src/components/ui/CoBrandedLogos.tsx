@@ -17,27 +17,27 @@ export default function CoBrandedLogos({ variant = "hero", className, size = "md
     return (
       <div
         className={cn(
-          "inline-flex items-center gap-2 sm:gap-3 select-none bg-background/40 backdrop-blur-md px-3 py-1.5 rounded-full border border-border/40 shadow-sm",
+          "inline-flex items-center gap-1.5 sm:gap-2.5 select-none bg-card/60 backdrop-blur-md px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full border border-border/60 shadow-xs flex-nowrap shrink-0 max-w-full overflow-hidden",
           className
         )}
       >
-        <PorscheLogo variant="crest" size="sm" />
-        <span className="text-muted-foreground/60 font-mono text-xs select-none">×</span>
-        <RevLogo variant="full" size="sm" />
-        <span className="text-muted-foreground/60 font-mono text-xs select-none">×</span>
-        <EpicDroneToursLogo size="sm" />
+        <PorscheLogo variant="crest" size="sm" className="h-4 sm:h-5.5 shrink-0" />
+        <span className="font-serif italic text-accent/80 text-xs sm:text-sm select-none shrink-0 leading-none">×</span>
+        <RevLogo variant="full" size="sm" className="h-4 sm:h-5.5 shrink-0" />
+        <span className="font-serif italic text-accent/80 text-xs sm:text-sm select-none shrink-0 leading-none">×</span>
+        <EpicDroneToursLogo size="sm" className="h-4 sm:h-5.5 shrink-0" />
       </div>
     );
   }
 
   if (variant === "compact") {
     return (
-      <div className={cn("inline-flex items-center gap-2.5 select-none py-1", className)}>
-        <PorscheLogo variant="crest" size="sm" />
-        <span className="text-muted-foreground font-mono text-xs">×</span>
-        <RevLogo variant="full" size="sm" />
-        <span className="text-muted-foreground font-mono text-xs">×</span>
-        <EpicDroneToursLogo size="sm" />
+      <div className={cn("inline-flex items-center gap-2 sm:gap-3 select-none py-1 flex-nowrap max-w-full shrink-0", className)}>
+        <PorscheLogo variant="crest" size="sm" className="h-4 sm:h-5 shrink-0" />
+        <span className="font-serif italic text-accent/80 text-xs sm:text-sm shrink-0 leading-none">×</span>
+        <RevLogo variant="full" size="sm" className="h-4 sm:h-5 shrink-0" />
+        <span className="font-serif italic text-accent/80 text-xs sm:text-sm shrink-0 leading-none">×</span>
+        <EpicDroneToursLogo size="sm" className="h-4 sm:h-5 shrink-0" />
       </div>
     );
   }
@@ -46,15 +46,15 @@ export default function CoBrandedLogos({ variant = "hero", className, size = "md
     return (
       <div
         className={cn(
-          "flex flex-wrap items-center justify-center gap-4 sm:gap-6 py-2 px-4 select-none",
+          "inline-flex items-center justify-center gap-2.5 sm:gap-5 py-2 px-3.5 sm:px-5 select-none max-w-full flex-nowrap bg-card/40 backdrop-blur-sm rounded-full border border-border/60 shadow-xs shrink-0",
           className
         )}
       >
-        <PorscheLogo variant="crest" size="lg" />
-        <span className="text-muted-foreground/60 font-mono text-base font-bold">×</span>
-        <RevLogo variant="full" size="lg" />
-        <span className="text-muted-foreground/60 font-mono text-base font-bold">×</span>
-        <EpicDroneToursLogo size="lg" />
+        <PorscheLogo variant="crest" size="md" className="h-5 sm:h-8 lg:h-10 shrink-0" />
+        <span className="font-serif italic text-accent/90 text-sm sm:text-base font-normal shrink-0 leading-none">×</span>
+        <RevLogo variant="full" size="md" className="h-5 sm:h-8 lg:h-10 shrink-0" />
+        <span className="font-serif italic text-accent/90 text-sm sm:text-base font-normal shrink-0 leading-none">×</span>
+        <EpicDroneToursLogo size="md" className="h-5 sm:h-8 lg:h-10 shrink-0" />
       </div>
     );
   }
@@ -63,15 +63,15 @@ export default function CoBrandedLogos({ variant = "hero", className, size = "md
   return (
     <div
       className={cn(
-        "inline-flex flex-wrap items-center gap-3 sm:gap-4 py-2 px-3 select-none",
+        "inline-flex items-center gap-2 sm:gap-3.5 py-1.5 px-3 sm:px-4 select-none bg-card/50 backdrop-blur-md rounded-full border border-border/60 shadow-xs flex-nowrap shrink-0 max-w-full overflow-x-auto no-scrollbar",
         className
       )}
     >
-      <PorscheLogo variant="crest" size={size} />
-      <span className="text-muted-foreground/70 font-serif italic text-base font-normal">×</span>
-      <RevLogo variant="full" size={size} />
-      <span className="text-muted-foreground/70 font-serif italic text-base font-normal">×</span>
-      <EpicDroneToursLogo size={size} />
+      <PorscheLogo variant="crest" size={size} className="h-4.5 sm:h-6 shrink-0" />
+      <span className="font-serif italic text-accent/90 text-xs sm:text-sm select-none shrink-0 leading-none">×</span>
+      <RevLogo variant="full" size={size} className="h-4.5 sm:h-6 shrink-0" />
+      <span className="font-serif italic text-accent/90 text-xs sm:text-sm select-none shrink-0 leading-none">×</span>
+      <EpicDroneToursLogo size={size} className="h-4.5 sm:h-6 shrink-0" />
     </div>
   );
 }

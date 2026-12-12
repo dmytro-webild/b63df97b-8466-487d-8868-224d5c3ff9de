@@ -104,7 +104,7 @@ const NavbarMenuPill = ({
         aria-label={brand}
         data-nav-chrome
         className={cn(
-          "fixed left-[var(--gutter)] top-[1rem] z-[80] flex h-[3rem] items-center gap-2 font-mono text-[length:var(--text-body)] font-medium uppercase tracking-tight transition-colors duration-500 lg:left-[1.5rem]",
+          "fixed left-[var(--gutter)] top-[1rem] z-[80] flex h-[3rem] items-center gap-2 font-mono text-[length:var(--text-body)] font-medium uppercase tracking-tight transition-colors duration-500 lg:left-[1.5rem] max-w-[calc(100vw-7.5rem)] sm:max-w-none",
           open ? "text-deep-foreground" : light.logo ? "text-secondary-foreground" : "text-foreground",
         )}
       >
