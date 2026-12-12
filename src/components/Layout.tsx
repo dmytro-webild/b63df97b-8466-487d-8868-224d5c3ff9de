@@ -23,10 +23,6 @@ export default function Layout() {
               href: "#plan"
             },
             {
-              name: "Investment Options",
-              href: "#options"
-            },
-            {
               name: "Portfolio",
               href: "#portfolio"
             },
@@ -55,10 +51,6 @@ export default function Layout() {
             {
               text: "Production Plan",
               href: "#plan"
-            },
-            {
-              text: "Investment Options",
-              href: "#options"
             },
             {
               text: "REV Portfolio",
