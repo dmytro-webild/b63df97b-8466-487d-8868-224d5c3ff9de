@@ -27,8 +27,8 @@ export default function Layout() {
               href: "#portfolio"
             },
             {
-              name: "Confirm Call",
-              href: "#contact"
+              name: "Pricing",
+              href: "#pricing"
             }
           ]}
           contact={{
