@@ -4,7 +4,7 @@ import { twMerge } from "tailwind-merge";
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 export const EPIC_OFFICIAL_LOGO_SRC =
-  "https://storage.googleapis.com/webild/users/user_3NM2eO7m13OxaOLC7OOLN7mfm4p/uploaded-1797108697164-pby6gw1p.png";
+  "https://storage.googleapis.com/webild/users/user_3NM2eO7m13OxaOLC7OOLN7mfm4p/uploaded-1797119940088-9v30amtm.png";
 
 type EpicDroneToursLogoProps = {
   variant?: "mark" | "full" | "inline";
@@ -25,7 +25,7 @@ export default function EpicDroneToursLogo({ className, size = "md" }: EpicDrone
       src={EPIC_OFFICIAL_LOGO_SRC}
       alt="Epic Drone Tours Official Logo"
       decoding="async"
-      className={cn("w-auto object-contain select-none mix-blend-screen contrast-125 brightness-110 shrink-0", heightClass, className)}
+      className={cn("w-auto object-contain select-none shrink-0", heightClass, className)}
     />
   );
 }
