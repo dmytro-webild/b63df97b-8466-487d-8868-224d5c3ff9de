@@ -4,7 +4,7 @@ import { twMerge } from "tailwind-merge";
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 export const PORSCHE_OFFICIAL_LOGO_SRC =
-  "https://storage.googleapis.com/webild/users/user_3NM2eO7m13OxaOLC7OOLN7mfm4p/uploaded-1797108697165-b73gcqhk.jpg";
+  "https://storage.googleapis.com/webild/users/user_3NM2eO7m13OxaOLC7OOLN7mfm4p/uploaded-1797119940087-d019by8a.png";
 
 type PorscheLogoProps = {
   variant?: "crest" | "wordmark" | "combined";
@@ -24,9 +24,9 @@ export default function PorscheLogo({ variant = "combined", className, size = "m
       <div className={cn("inline-flex items-center gap-2 select-none shrink-0", className)}>
         <img
           src={PORSCHE_OFFICIAL_LOGO_SRC}
-          alt="Porsche Official Logo"
+          alt="Porsche Official Crest"
           decoding="async"
-          className={cn("w-auto object-contain select-none mix-blend-screen contrast-125 brightness-110 shrink-0", heightClass)}
+          className={cn("w-auto object-contain select-none shrink-0", heightClass)}
         />
         <span className="font-sans font-black tracking-[0.25em] text-foreground uppercase text-xs lg:text-sm">
           PORSCHE
@@ -38,9 +38,9 @@ export default function PorscheLogo({ variant = "combined", className, size = "m
   return (
     <img
       src={PORSCHE_OFFICIAL_LOGO_SRC}
-      alt="Porsche Official Logo"
+      alt="Porsche Official Crest"
       decoding="async"
-      className={cn("w-auto object-contain select-none mix-blend-screen contrast-125 brightness-110 shrink-0", heightClass, className)}
+      className={cn("w-auto object-contain select-none shrink-0", heightClass, className)}
     />
   );
 }
