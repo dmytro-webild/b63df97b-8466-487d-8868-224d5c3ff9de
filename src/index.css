@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Mona+Sans:wdth,wght@75..125,200..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Mona+Sans:wdth,wght@75..125,200..900&family=Geist:wght@400;500;600;700&family=Geist:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 @import "./styles/animations.css";
 @import "./styles/masks.css";
@@ -7,16 +7,20 @@
   --breakpoint-lg: 55rem;
 }
 
+/* webild:theme-ai */
 :root {
-  --primary-cta: #e6e8eb;
-  --primary-cta-text: #0b0b0c;
-  --secondary-cta: #eeeeec;
-  --secondary-cta-text: #0b0b0c;
-  --background-accent: #f0c4bc;
+  --tint-1: #1f3680;
+  --tint-2: #152559;
+  --tint-3: #0c1533;
+  --primary-cta: #fefefe;
+  --primary-cta-text: #000000;
+  --secondary-cta: #141414;
+  --secondary-cta-text: #fefefe;
+  --background-accent: #3d6bff;
 
-  --background: #0b0b0c;
-  --foreground: #f4f4f2;
-  --card: #1a1a1c;
+  --background: #000000;
+  --foreground: #fefefe;
+  --card: #141414;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -24,23 +28,23 @@
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #1a1a1c;
-  --muted-foreground: #a7abb0;
+  --muted: #141414;
+  --muted-foreground: #9a9a9a;
   --accent: var(--background-accent);
-  --accent-foreground: #0b0b0c;
-  --deep: #050506;
-  --deep-foreground: #f4f4f2;
-  --destructive: #f26a1b;
-  --destructive-foreground: #0b0b0c;
-  --border: #2a2a2d;
-  --input: #2a2a2d;
+  --accent-foreground: #000000;
+  --deep: #000000;
+  --deep-foreground: #fefefe;
+  --destructive: #e5484d;
+  --destructive-foreground: #161616;
+  --border: #1e1e1e;
+  --input: #333333;
   --ring: var(--primary-cta);
 
-  --font-heading: "Mona Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-body: "Mona Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-heading: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-label: "Mona Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-accent: "Instrument Serif", Georgia, "Times New Roman", serif;
-  --heading-weight: 800;
+  --heading-weight: 400;
   --heading-tracking: -0.01em;
   --heading-leading: 0.9;
   --text-display: clamp(3rem, 1.8rem + 5.2vw, 6.625rem);
